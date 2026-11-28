@@ -195,7 +195,10 @@ def chart_complaint_shift(f):
 def chart_fault(ff):
     bt = ff["by_type"]
     W, H = 1000, 430
-    L, pw = 180, 600
+    # L was 180, which left 166px for the right-anchored descriptions. "tool
+    # returns a plausible wrong value" needs about 175 at 10px, so it started
+    # 14px off the left edge of the canvas. Found 28 Nov 2026 by check_figures.py.
+    L, pw = 215, 570
     order = ["latency", "error", "wrong"]
     desc = {"latency": "tool is slow", "error": "tool raises",
             "wrong": "tool returns a plausible wrong value"}
