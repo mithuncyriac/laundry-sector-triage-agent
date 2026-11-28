@@ -1,0 +1,80 @@
+{
+  "schedule": "E",
+  "rate": 0.3,
+  "set": "eval",
+  "engine": "llm",
+  "model": "gpt-oss-120b",
+  "n": 60,
+  "tripwire_off": {
+    "n": 60,
+    "faulted": 39,
+    "crashed": 14,
+    "live": 25,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "misroute": 11,
+    "misroute_caught": 0,
+    "silent": 11,
+    "false_alarms": 0,
+    "silent_rate": 44.0
+  },
+  "tripwire_on": {
+    "n": 60,
+    "faulted": 39,
+    "crashed": 14,
+    "live": 25,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "misroute": 11,
+    "misroute_caught": 2,
+    "silent": 9,
+    "false_alarms": 0,
+    "silent_rate": 36.0
+  },
+  "by_type": {
+    "latency": {
+      "n": 60,
+      "faulted": 39,
+      "crashed": 0,
+      "live": 39,
+      "esc_lost": 0,
+      "esc_lost_caught": 0,
+      "esc_lost_silent": 0,
+      "misroute": 0,
+      "misroute_caught": 0,
+      "silent": 0,
+      "false_alarms": 0,
+      "silent_rate": 0.0
+    },
+    "error": {
+      "n": 60,
+      "faulted": 39,
+      "crashed": 39,
+      "live": 0,
+      "esc_lost": 0,
+      "esc_lost_caught": 0,
+      "esc_lost_silent": 0,
+      "misroute": 0,
+      "misroute_caught": 0,
+      "silent": 0,
+      "false_alarms": 0,
+      "silent_rate": 0.0
+    },
+    "wrong": {
+      "n": 60,
+      "faulted": 39,
+      "crashed": 6,
+      "live": 33,
+      "esc_lost": 0,
+      "esc_lost_caught": 0,
+      "esc_lost_silent": 0,
+      "misroute": 21,
+      "misroute_caught": 3,
+      "silent": 18,
+      "false_alarms": 0,
+      "silent_rate": 54.54545454545455
+    }
+  }
+}

@@ -193,44 +193,64 @@ it has cost nothing measured so far, and its benefit is unproven. A and B also
 disagree on the overall silent rate (46% vs 28%), which is what 60 reviews at a 30%
 fault rate should do.
 
-## Is a model any less gullible? No, and two families agree about it.
+## Is a model any less gullible? Yes, and it still fails more than half the time.
 
-Added 28 Nov 2026. Every silent-failure figure above is the keyword dictionary being
-lied to, so the whole fault injection was run again with a model in the classifier's
-place, twice, with two different model families and nothing else changed.
+Added 28 Nov 2026, corrected the same day. The whole fault injection was rerun with a
+model in the classifier's place, twice, with two model families, across **ten**
+independently seeded schedules.
 
 ![engine comparison](../artefacts/png/09-engine-credulity.png)
 
-| Plausible wrong value, tripwire on | rules | `gpt-oss-120b` | `qwen-3.8-27b` |
-|---|---|---|---|
-| schedule A | 33/44 — 75.0% | 25/35 — 71.4% | 25/35 — 71.4% |
-| schedule B | 29/39 — 74.4% | 20/33 — 60.6% | 20/33 — 60.6% |
-| schedule C | 15/29 — 51.7% | 9/24 — 37.5% | 8/24 — 33.3% |
-| **pooled** | **77/112 — 68.8%** | **54/92 — 58.7%** | **53/92 — 57.6%** |
+| Plausible wrong value, pooled over 10 schedules | silently wrong |
+|---|---|
+| keyword rules | **271/377 — 71.9%** |
+| `gpt-oss-120b` | **171/303 — 56.4%** |
+| `qwen-3.8-27b` | **170/301 — 56.5%** |
 
-Latency changed no decisions on any engine. Errors crashed every run on all three.
+Latency changed no decisions on any engine across 419 runs. Errors crashed every run
+on all three.
 
-**The ten-point gap is a direction, not a result.** The spread between seeded
-schedules is wider than the spread between engines: the dictionary runs 51.7 to 75.0
-across three draws, the models 33.3 to 71.4.
+**Paired by schedule, the dictionary is the more credulous engine in 10 of 10, mean
++15.7 points, sd 8.5, t(9) = 5.9.** Pairing is the right unit because every schedule
+faults the same reviews in the same way for all three engines.
 
-**The two models land within one case of each other, and not because they agree.**
-Run clean on the same 60 reviews they produce **the same category and the same routing
-decision on 45 of 60, so they disagree on 15, a quarter of the set.** Two families
-twenty times apart in size, routing a quarter of this dataset differently, are equally
-easy to lie to. Credulity here is not a property of the classifier.
+**A correction worth keeping.** With three schedules this said the gap was only a
+direction, on the grounds that the spread between schedules was wider than the gap
+between engines. That was the wrong comparison: the spread between schedules is the
+variance of one sample, not the precision of the estimate, and pairing removes it.
+More schedules cost no API calls, because every prompt is already cached, and there
+was no reason to stop at three except that three was what had been run.
+
+**The improvement does not amount to a fix.** A model classifier still carries a
+plausible lie through to a wrong decision in 56% of completed runs.
+
+### Two families, one tenth of a point apart
+
+`qwen-3.8-27b` 56.5%, `gpt-oss-120b` 56.4%, on about 300 completed runs each, between
+models twenty times apart in size.
+
+That could simply mean the test cannot see the classifier, since an injected wrong
+value replaces whatever it said. So the two were compared with nothing injected: on 93
+reviews, the tuning set and the holdout together, they produce the same category and
+the same routing on **70 and differ on 23**, and the rate holds on both sets, 45 of 60
+and 25 of 33. `data/model_agreement.json`.
+
+They route a quarter of this dataset to different teams and are equally easy to lie
+to. **Credulity is a property of the loop, not of the classifier.**
 
 ```bash
-python agent/fault_injection.py --engine llm --llm-model qwen-3.8-27b --schedule A --json
-python agent/fault_injection.py --engine llm --llm-model gpt-oss-120b --schedule A --json
+for S in A B C D E F G H I J; do
+  python agent/fault_injection.py --engine llm --llm-model qwen-3.8-27b --schedule $S --json
+done
 python agent/fault_summary.py --model=qwen-3.8-27b
+python agent/engine_paired_test.py      # the +15.7 points and the t statistic
 ```
 
-Results are kept apart from the rules numbers by filename, because the published
+Model results are kept apart from the rules numbers by filename, because the published
 silent-failure rate is the rules engine's and `make_visuals.py` reads that one.
 
-**One confound worth stating.** Both models are served by Cerebras, so anything
-provider-level would appear in both and cannot be separated from here.
+**One confound.** Both models are served by Cerebras, so anything provider-level would
+appear in both and cannot be separated from here.
 
 ## What broke while building it
 

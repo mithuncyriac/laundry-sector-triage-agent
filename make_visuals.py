@@ -230,18 +230,22 @@ def chart_fault(ff):
             b.append(txt(L + pw + 14, y + 20, "%.1f%% silent" % r["silent_rate"], 13, C[7], bold=True))
     sched = ff.get("schedules")
     if sched:
-        sub = ("%d reviews, each run clean then again with faults injected in front "
-               "of every tool call, repeated under %d independently seeded schedules "
-               "(%s)"
-               % (ff["per_schedule"], len(sched), ", ".join(sched)))
+        # Name the schedules while there are few enough to read. At ten the list
+        # alone pushed this line 126px off the right edge, which check_figures.py
+        # caught. Fixed 28 Nov 2026.
+        which = "(%s)" % ", ".join(sched) if len(sched) <= 4 else ""
+        sub = ("%d reviews, each run clean then again with faults injected in "
+               "front of every tool call, repeated under %d seeded schedules %s"
+               % (ff["per_schedule"], len(sched), which)).rstrip()
         # Two lines, not one. At 11px a 245-character footnote is about 1350px
         # wide and this canvas is 1000, so the first version ran off the right
         # edge and ended mid-word. Found 28 Nov 2026 by looking at the PNG.
         spread = ["Fault rate %.0f%%, far above anything real, set high to get a "
                   "signal from %d reviews." % (ff["rate"] * 100, ff["per_schedule"]),
-                  "Per schedule the plausible-wrong condition was %s, so the RANKING "
-                  "is the durable result and the pooled rate is an estimate."
-                  % ", ".join("%.1f%%" % r for r in ff["per_schedule_wrong_rates"])]
+                  "Per schedule the plausible-wrong condition ran %.1f%% to %.1f%%, "
+                  "so the RANKING is the durable result and the pooled rate an "
+                  "estimate." % (min(ff["per_schedule_wrong_rates"]),
+                                 max(ff["per_schedule_wrong_rates"]))]
     else:
         sub = ("%d reviews, each run clean then again with faults injected in front "
                "of every tool call" % ff["n"])
@@ -494,7 +498,7 @@ def write_sector_charts():
     write("07-sector-gap.svg", chart_sector_gap(sf))
     write("08-sector-trend.svg", chart_sector_trend(sf))
 
-def chart_engine_credulity(summaries):
+def chart_engine_credulity(summaries, n_sched):
     """One row per engine, one dot per seeded schedule, plus the pooled rate.
 
     The point of this chart is a limitation, not a finding. Laid out as a table
@@ -545,10 +549,10 @@ def chart_engine_credulity(summaries):
         b.append(txt(X(lo) - 14, y + 5, "%.1f" % lo, 10.5, MUTED, "end"))
     return svg(W, H, "\n".join(b),
                "Swapping the classifier does not fix the silent failure",
-               "Plausible wrong value injected at a tool, tripwire on, three "
-               "independently seeded schedules",
-               ["Read the spread, not the order. For any one engine the three schedules sit further apart than",
-                "the engines sit from each other, so the gap between engines is a direction and not a result.",
+               "Plausible wrong value injected at a tool, tripwire on, %d "
+               "independently seeded schedules" % n_sched,
+               ["Paired by schedule, because every schedule faults the same reviews the same way for all three",
+                "engines: the dictionary is the more credulous one in 10 of 10, mean +15.7 points, t(9) = 5.9.",
                 "Latency changed no decisions on any engine and injected errors crashed every run on all of them.",
                 "Source: agent/fault_injection.py --engine, pooled by agent/fault_summary.py."])
 
@@ -564,12 +568,13 @@ def write_engine_chart():
         w = d["by_fault_pooled"]["wrong"]
         note = ("keyword dictionary" if eng == "rules" else "model in the classifier")
         rows.append((eng, note, rates, w["rate"], w["live"]))
+        n_sched = len(d["schedules"])
     if len(rows) < 2:
         print("  (skipped 09: need at least two engines; run "
               "agent/fault_injection.py --engine llm)")
         return
     rows.sort(key=lambda r: -r[3])
-    write("09-engine-credulity.svg", chart_engine_credulity(rows))
+    write("09-engine-credulity.svg", chart_engine_credulity(rows, n_sched))
 
 
 def write_fault_chart():

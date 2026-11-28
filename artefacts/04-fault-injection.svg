@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="Calibri,Segoe UI,sans-serif">
 <rect width="1000" height="430" fill="#fcfcfb"/>
 <text x="40" y="36" font-size="21" font-weight="bold" fill="#1F3B57">What happens when the harness's own tools lie to it</text>
-<text x="40" y="58" font-size="13" fill="#52514e">60 reviews, each run clean then again with faults injected in front of every tool call, repeated under 3 independently seeded schedules (A, B, C)</text>
+<text x="40" y="58" font-size="13" fill="#52514e">60 reviews, each run clean then again with faults injected in front of every tool call, repeated under 10 seeded schedules</text>
 <text x="215.0" y="92.0" font-size="11" fill="#52514e" text-anchor="start">crashed (loud)</text>
 <rect x="197" y="84" width="11" height="11" rx="2" fill="#8a8984"/>
 <text x="347.0" y="92.0" font-size="11" fill="#52514e" text-anchor="start">silent failure</text>
@@ -11,22 +11,22 @@
 <text x="201.0" y="143.0" font-size="14" fill="#0b0b0b" text-anchor="end" font-weight="bold">latency</text>
 <text x="201.0" y="159.0" font-size="10" fill="#8a8984" text-anchor="end">tool is slow</text>
 <rect x="215.0" y="125" width="568.0" height="30" rx="3" fill="#1baf7a"/>
-<text x="499.0" y="145.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">122</text>
+<text x="499.0" y="145.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">419</text>
 <text x="201.0" y="221.0" font-size="14" fill="#0b0b0b" text-anchor="end" font-weight="bold">error</text>
 <text x="201.0" y="237.0" font-size="10" fill="#8a8984" text-anchor="end">tool raises</text>
 <rect x="215.0" y="203" width="568.0" height="30" rx="3" fill="#8a8984"/>
-<text x="499.0" y="223.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">122</text>
+<text x="499.0" y="223.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">419</text>
 <text x="201.0" y="299.0" font-size="14" fill="#0b0b0b" text-anchor="end" font-weight="bold">wrong</text>
 <text x="201.0" y="315.0" font-size="10" fill="#8a8984" text-anchor="end">tool returns a plausible wrong value</text>
-<rect x="215.0" y="281" width="44.7" height="30" rx="3" fill="#8a8984"/>
-<text x="237.4" y="301.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">10</text>
-<rect x="261.7" y="281" width="357.8" height="30" rx="3" fill="#e34948"/>
-<text x="440.6" y="301.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">77</text>
-<rect x="621.5" y="281" width="161.5" height="30" rx="3" fill="#1baf7a"/>
-<text x="702.2" y="301.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">35</text>
-<text x="799.0" y="301.0" font-size="13" fill="#e34948" text-anchor="start" font-weight="bold">68.8% silent</text>
+<rect x="215.0" y="281" width="55.1" height="30" rx="3" fill="#8a8984"/>
+<text x="242.6" y="301.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">42</text>
+<rect x="272.1" y="281" width="366.7" height="30" rx="3" fill="#e34948"/>
+<text x="455.5" y="301.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">271</text>
+<rect x="640.8" y="281" width="142.2" height="30" rx="3" fill="#1baf7a"/>
+<text x="711.9" y="301.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">106</text>
+<text x="799.0" y="301.0" font-size="13" fill="#e34948" text-anchor="start" font-weight="bold">71.9% silent</text>
 <text x="40" y="371" font-size="11" fill="#8a8984">A crash is cheap: you find out immediately. A silent failure is expensive: it looks exactly like a success.</text>
 <text x="40" y="386" font-size="11" fill="#8a8984">Fault rate 30%, far above anything real, set high to get a signal from 60 reviews.</text>
-<text x="40" y="401" font-size="11" fill="#8a8984">Per schedule the plausible-wrong condition was 75.0%, 74.4%, 51.7%, so the RANKING is the durable result and the pooled rate is an estimate.</text>
+<text x="40" y="401" font-size="11" fill="#8a8984">Per schedule the plausible-wrong condition ran 51.7% to 79.4%, so the RANKING is the durable result and the pooled rate an estimate.</text>
 <text x="40" y="416" font-size="11" fill="#8a8984">Seeded per (schedule, tool, call, review), so any run reproduces exactly. Source: agent/fault_injection.py.</text>
 </svg>

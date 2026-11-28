@@ -30,8 +30,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), "data")
-SCHEDULES = ("A", "B", "C")
-UNSEEN = ("B", "C")
+# A was visible while the tripwire was written. Everything after it was not.
+# Extended from three to ten on 28 Nov 2026: three draws left the spread between
+# schedules wider than the gap between engines, which made the engine comparison
+# unreadable. A schedule is only a seed, and every prompt is already cached, so
+# more of them cost wall-clock and no API calls at all. There was no reason to
+# stop at three except that three was what had been run.
+SCHEDULES = tuple("ABCDEFGHIJ")
+UNSEEN = SCHEDULES[1:]
 
 
 TAG = ""          # set from --model
@@ -61,11 +67,19 @@ def main():
         if a.startswith("--model="):
             model = a.split("=", 1)[1]
             TAG = "_" + model.replace(".", "_")
-    runs = {s: load(s) for s in SCHEDULES}
-    seen = {s: runs[s]["by_type"] for s in SCHEDULES}
+    have = [x for x in SCHEDULES
+            if os.path.exists(os.path.join(DATA, ("fault_findings%s.json" % TAG)
+                              if x == "A" else "fault_findings%s_%s.json" % (TAG, x)))]
+    if len(have) < len(SCHEDULES):
+        print("note: %d of %d schedules present (%s)\n"
+              % (len(have), len(SCHEDULES), ", ".join(have)))
+    runs = {s: load(s) for s in have}
+    sched = [x for x in SCHEDULES if x in runs]
+    unseen = [x for x in UNSEEN if x in runs]
+    seen = {s: runs[s]["by_type"] for s in sched}
 
     print("=" * 74)
-    print("FAULT INJECTION, POOLED OVER %d SEEDED SCHEDULES" % len(SCHEDULES))
+    print("FAULT INJECTION, POOLED OVER %d SEEDED SCHEDULES" % len(sched))
     print("engine: %s" % (model or "rules"))
     print("=" * 74)
     print("%d reviews per schedule, %g%% fault rate, tripwire on."
@@ -78,7 +92,7 @@ def main():
     totals = {}
     for t in ("latency", "error", "wrong"):
         tl = tc = ts = 0
-        for s in SCHEDULES:
+        for s in sched:
             r = seen[s][t]
             tl += r["live"]; tc += r["crashed"]; ts += r["silent"]
             print("  %-9s %-10s %7d %8d %8d %7.1f%%" %
@@ -86,7 +100,7 @@ def main():
                    r["crashed"], r["silent"], r["silent_rate"]))
         totals[t] = {"live": tl, "crashed": tc, "silent": ts, "rate": pct(ts, tl)}
         print("  %-9s %-10s %7d %8d %8d %7s" %
-              ("", "ALL THREE", tl, tc, ts,
+              ("", "ALL %d" % len(sched), tl, tc, ts,
                "-" if not tl else "%.1f%%" % pct(ts, tl)))
         print("  " + "-" * 56)
 
@@ -94,16 +108,16 @@ def main():
     print("  %-10s %12s %12s %12s" % ("schedule", "no check", "tripwire", "false alarms"))
     off_t = on_t = fa_t = 0
     off_u = on_u = 0
-    for s in SCHEDULES:
+    for s in sched:
         off = runs[s]["tripwire_off"]["esc_lost"]
         on = runs[s]["tripwire_on"]["esc_lost"]
         fa = runs[s]["tripwire_on"]["false_alarms"]
         off_t += off; on_t += on; fa_t += fa
-        if s in UNSEEN:
+        if s in unseen:
             off_u += off; on_u += on
         print("  %-10s %12d %12d %12d" % (s + (" (seen)" if s == "A" else ""), off, on, fa))
-    print("  %-10s %12d %12d %12d" % ("ALL THREE", off_t, on_t, fa_t))
-    print("  %-10s %12d %12d" % ("UNSEEN B+C", off_u, on_u))
+    print("  %-10s %12d %12d %12d" % ("ALL %d" % len(sched), off_t, on_t, fa_t))
+    print("  %-10s %12d %12d" % ("UNSEEN " + "".join(unseen), off_u, on_u))
     print("\n  %d such cases occurred in total. The tripwire caught %d of them,"
           % (off_t, off_t - on_t))
     print("  with %d false alarms. On the two schedules frozen before it was"% fa_t)
@@ -113,25 +127,25 @@ def main():
           % off_t)
 
     out = {
-        "schedules": list(SCHEDULES),
-        "unseen_schedules": list(UNSEEN),
+        "schedules": list(sched),
+        "unseen_schedules": list(unseen),
         "reviews_per_schedule": runs["A"]["n"],
         "fault_rate": runs["A"]["rate"],
         "engine": model or "rules",
         "by_fault_pooled": totals,
-        "by_fault_per_schedule": {t: {s: seen[s][t] for s in SCHEDULES}
+        "by_fault_per_schedule": {t: {s: seen[s][t] for s in sched}
                                   for t in ("latency", "error", "wrong")},
         "esc_lost": {
             "per_schedule": {s: {"no_check": runs[s]["tripwire_off"]["esc_lost"],
                                  "tripwire": runs[s]["tripwire_on"]["esc_lost"],
                                  "false_alarms": runs[s]["tripwire_on"]["false_alarms"]}
-                             for s in SCHEDULES},
+                             for s in sched},
             "total_no_check": off_t, "total_tripwire": on_t,
             "total_false_alarms": fa_t,
             "unseen_no_check": off_u, "unseen_tripwire": on_u},
         "overall_silent_rate_per_schedule": {
             s: {"no_check": runs[s]["tripwire_off"]["silent_rate"],
-                "tripwire": runs[s]["tripwire_on"]["silent_rate"]} for s in SCHEDULES},
+                "tripwire": runs[s]["tripwire_on"]["silent_rate"]} for s in sched},
     }
     dest = os.path.join(DATA, "fault_summary%s.json" % TAG)
     with io.open(dest, "w", encoding="utf-8") as fh:

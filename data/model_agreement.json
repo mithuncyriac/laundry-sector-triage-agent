@@ -1,0 +1,17 @@
+{
+ "n": 93,
+ "same_decision": 70,
+ "tuning": [
+  45,
+  60
+ ],
+ "holdout": [
+  25,
+  33
+ ],
+ "models": [
+  "qwen-3.8-27b",
+  "gpt-oss-120b"
+ ],
+ "note": "Inter-model agreement on category plus routing decision. Needs no labels: it compares the two models with each other, not with a coder."
+}
