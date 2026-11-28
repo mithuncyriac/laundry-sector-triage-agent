@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="Calibri,Segoe UI,sans-serif">
-<rect width="1000" height="430" fill="#fcfcfb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="430" viewBox="0 0 1060 430" font-family="Calibri,Segoe UI,sans-serif">
+<rect width="1060" height="430" fill="#fcfcfb"/>
 <text x="40" y="36" font-size="21" font-weight="bold" fill="#1F3B57">The 2024 decline is not market-wide</text>
 <text x="40" y="58" font-size="13" fill="#52514e">Written-review mean before and after, operators with at least 10 reviews in each window</text>
 <line x1="270" y1="330.0" x2="760" y2="330.0" stroke="#e3e2dd" stroke-width="1"/>
@@ -17,27 +17,30 @@
 <line x1="330" y1="239.3" x2="700" y2="147.8" stroke="#1baf7a" stroke-width="3"/>
 <circle cx="330" cy="239.3" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
 <circle cx="700" cy="147.8" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
-<text x="314.0" y="244.3" font-size="11" fill="#0b0b0b" text-anchor="end">2.73 (n=22)</text>
-<text x="716.0" y="152.8" font-size="11" fill="#0b0b0b" text-anchor="start">4.47 (n=17)</text>
-<text x="820.0" y="152.8" font-size="13" fill="#1baf7a" text-anchor="start" font-weight="bold">+1.74  Laundry Box</text>
+<line x1="320" y1="239.3" x2="314" y2="246.7" stroke="#e3e2dd" stroke-width="1"/>
+<text x="310.0" y="250.7" font-size="11" fill="#0b0b0b" text-anchor="end">2.73 (n=22)</text>
+<text x="720.0" y="147.8" font-size="11" fill="#0b0b0b" text-anchor="start">4.47 (n=17)</text>
+<text x="830.0" y="147.8" font-size="13" fill="#1baf7a" text-anchor="start" font-weight="bold">+1.74  Laundry Box</text>
 <line x1="330" y1="189.5" x2="700" y2="180.7" stroke="#1baf7a" stroke-width="3"/>
 <circle cx="330" cy="189.5" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
 <circle cx="700" cy="180.7" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
-<text x="314.0" y="194.5" font-size="11" fill="#0b0b0b" text-anchor="end">3.68 (n=367)</text>
-<text x="716.0" y="185.7" font-size="11" fill="#0b0b0b" text-anchor="start">3.84 (n=996)</text>
-<text x="820.0" y="185.7" font-size="13" fill="#1baf7a" text-anchor="start" font-weight="bold">+0.17  Laundryheap</text>
+<text x="310.0" y="189.5" font-size="11" fill="#0b0b0b" text-anchor="end">3.68 (n=367)</text>
+<text x="720.0" y="180.7" font-size="11" fill="#0b0b0b" text-anchor="start">3.84 (n=996)</text>
+<text x="830.0" y="180.7" font-size="13" fill="#1baf7a" text-anchor="start" font-weight="bold">+0.17  Laundryheap</text>
 <line x1="330" y1="235.7" x2="700" y2="294.0" stroke="#e34948" stroke-width="3"/>
 <circle cx="330" cy="235.7" r="6" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
 <circle cx="700" cy="294.0" r="6" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
-<text x="314.0" y="240.7" font-size="11" fill="#0b0b0b" text-anchor="end">2.80 (n=230)</text>
-<text x="716.0" y="299.0" font-size="11" fill="#0b0b0b" text-anchor="start">1.69 (n=51)</text>
-<text x="820.0" y="299.0" font-size="13" fill="#e34948" text-anchor="start" font-weight="bold">-1.11  Washmen</text>
+<text x="310.0" y="235.7" font-size="11" fill="#0b0b0b" text-anchor="end">2.80 (n=230)</text>
+<text x="720.0" y="294.0" font-size="11" fill="#0b0b0b" text-anchor="start">1.69 (n=51)</text>
+<text x="830.0" y="294.0" font-size="13" fill="#e34948" text-anchor="start" font-weight="bold">-1.11  Washmen</text>
 <line x1="330" y1="240.7" x2="700" y2="300.9" stroke="#e34948" stroke-width="3"/>
 <circle cx="330" cy="240.7" r="6" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
 <circle cx="700" cy="300.9" r="6" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
-<text x="314.0" y="245.7" font-size="11" fill="#0b0b0b" text-anchor="end">2.70 (n=648)</text>
-<text x="716.0" y="305.9" font-size="11" fill="#0b0b0b" text-anchor="start">1.56 (n=290)</text>
-<text x="820.0" y="305.9" font-size="13" fill="#e34948" text-anchor="start" font-weight="bold">-1.15  justclean</text>
+<line x1="320" y1="240.7" x2="314" y2="261.7" stroke="#e3e2dd" stroke-width="1"/>
+<line x1="710" y1="300.9" x2="716" y2="305.0" stroke="#e3e2dd" stroke-width="1"/>
+<text x="310.0" y="265.7" font-size="11" fill="#0b0b0b" text-anchor="end">2.70 (n=648)</text>
+<text x="720.0" y="309.0" font-size="11" fill="#0b0b0b" text-anchor="start">1.56 (n=290)</text>
+<text x="830.0" y="313.0" font-size="13" fill="#e34948" text-anchor="start" font-weight="bold">-1.15  justclean</text>
 <text x="40" y="386" font-size="11" fill="#8a8984">Two operators fell by more than a full star and two did not, in the same city over the same years,</text>
 <text x="40" y="401" font-size="11" fill="#8a8984">doing the same job. If the city were the problem, everyone in the city would have the problem.</text>
 <text x="40" y="416" font-size="11" fill="#8a8984">Post-2024 counts are thin for Laundry Box (17) and Washmen (51), so the direction is firmer than the size.</text>

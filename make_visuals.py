@@ -230,24 +230,26 @@ def chart_fault(ff):
                "of every tool call, repeated under %d independently seeded schedules "
                "(%s)"
                % (ff["per_schedule"], len(sched), ", ".join(sched)))
-        spread = ("Fault rate %.0f%%, far above anything real, set high to get a "
-                  "signal from %d reviews. Per schedule the plausible-wrong condition "
-                  "was %s, so the RANKING is the durable result and the pooled rate is "
-                  "an estimate with three points behind it."
-                  % (ff["rate"] * 100, ff["per_schedule"],
-                     ", ".join("%.1f%%" % r for r in ff["per_schedule_wrong_rates"])))
+        # Two lines, not one. At 11px a 245-character footnote is about 1350px
+        # wide and this canvas is 1000, so the first version ran off the right
+        # edge and ended mid-word. Found 28 Nov 2026 by looking at the PNG.
+        spread = ["Fault rate %.0f%%, far above anything real, set high to get a "
+                  "signal from %d reviews." % (ff["rate"] * 100, ff["per_schedule"]),
+                  "Per schedule the plausible-wrong condition was %s, so the RANKING "
+                  "is the durable result and the pooled rate is an estimate."
+                  % ", ".join("%.1f%%" % r for r in ff["per_schedule_wrong_rates"])]
     else:
         sub = ("%d reviews, each run clean then again with faults injected in front "
                "of every tool call" % ff["n"])
-        spread = ("Fault rate %.0f%%, far above anything real, set high to get a "
+        spread = ["Fault rate %.0f%%, far above anything real, set high to get a "
                   "signal from %d reviews. The RANKING is the durable result."
-                  % (ff["rate"] * 100, ff["n"]))
+                  % (ff["rate"] * 100, ff["n"])]
     return svg(W, H, "\n".join(b),
                "What happens when the harness's own tools lie to it",
                sub,
-               ["A crash is cheap: you find out immediately. A silent failure is expensive: it looks exactly like a success.",
-                spread,
-                "Seeded per (schedule, tool, call, review), so any run reproduces exactly. Source: agent/fault_injection.py."])
+               ["A crash is cheap: you find out immediately. A silent failure is expensive: it looks exactly like a success."]
+               + spread
+               + ["Seeded per (schedule, tool, call, review), so any run reproduces exactly. Source: agent/fault_injection.py."])
 
 
 # ---------------------------------------------------------------------------
@@ -358,9 +360,14 @@ def value_stream_map():
 def chart_sector_gap(sf):
     """A dumbbell per operator: what the storefront says, what the reviews say."""
     rows = sorted(sf["gap_uae_only"].items(), key=lambda kv: -kv[1]["gap"])
-    W, H = 1000, 460
+    W, H = 1000, 510
     L, PW = 210, 560
     lo, hi = 1.0, 5.0
+    # Fixed, not measured back from H. Deriving the axis position from the
+    # canvas height put the "stars" label at y=414 and the first footnote at
+    # y=416, so they printed on top of each other. Found 28 Nov 2026 by looking
+    # at the rendered PNG, which is the only way this kind of defect shows up.
+    AXIS_Y = 382
 
     def X(v):
         return L + (v - lo) / (hi - lo) * PW
@@ -372,9 +379,9 @@ def chart_sector_gap(sf):
          txt(L + PW + 30, 92, "gap", 11, INK2, "middle", bold=True)]
     for t in (1, 2, 3, 4, 5):
         b.append('<line x1="%.1f" y1="108" x2="%.1f" y2="%d" stroke="%s" '
-                 'stroke-width="1"/>' % (X(t), X(t), H - 78, GRID))
-        b.append(txt(X(t), H - 62, "%d" % t, 11, MUTED, "middle"))
-    b.append(txt(L + PW / 2, H - 46, "stars", 11, MUTED, "middle"))
+                 'stroke-width="1"/>' % (X(t), X(t), AXIS_Y, GRID))
+        b.append(txt(X(t), AXIS_Y + 16, "%d" % t, 11, MUTED, "middle"))
+    b.append(txt(L + PW / 2, AXIS_Y + 34, "stars", 11, MUTED, "middle"))
     for i, (name, r) in enumerate(rows):
         y = 132 + i * 44
         b.append(txt(L - 24, y + 5, name, 13, INK, "end"))
@@ -397,16 +404,42 @@ def chart_sector_gap(sf):
                 "Store ratings read on one day and they move. Source: analyse_sector.py --json, data/sector_findings.json."])
 
 
+def _spread(ys, min_gap):
+    """Push labels apart so they cannot overlap, keeping their order.
+
+    Washmen and justclean sit 0.095 stars apart before 2024 and 0.13 apart
+    after, which at this scale is five pixels. Four labels printed on top of
+    each other and the chart was unreadable where it mattered most. Found
+    28 Nov 2026 by looking at the rendered PNG.
+    """
+    order = sorted(range(len(ys)), key=lambda i: ys[i])
+    out = list(ys)
+    for n, i in enumerate(order):
+        if n == 0:
+            continue
+        prev = out[order[n - 1]]
+        if out[i] - prev < min_gap:
+            out[i] = prev + min_gap
+    return out
+
+
 def chart_sector_trend(sf):
     """Slope chart. If the city were the problem, every line would fall."""
     rows = sorted(sf["trend"].items(), key=lambda kv: -kv[1]["change"])
-    W, H = 1000, 430
+    W, H = 1060, 430
     x1, x2 = 330, 700
     top, ph = 120, 210
     lo, hi = 1.0, 5.0
+    GAP = 15
 
     def Y(v):
         return top + ph - (v - lo) / (hi - lo) * ph
+
+    ya = [Y(r["pre_mean"]) for _, r in rows]
+    yb = [Y(r["post_mean"]) for _, r in rows]
+    la = _spread(ya, GAP)          # left value labels
+    lb = _spread(yb, GAP)          # right value labels
+    ln = _spread(yb, 19)           # right name labels, which are larger
 
     b = []
     for t in (1, 2, 3, 4, 5):
@@ -415,20 +448,29 @@ def chart_sector_trend(sf):
         b.append(txt(x1 - 72, Y(t) + 4, "%d" % t, 11, MUTED, "end"))
     b.append(txt(x1, top + ph + 26, "2019 to 2023", 12, INK2, "middle", bold=True))
     b.append(txt(x2, top + ph + 26, "2024 to 2026", 12, INK2, "middle", bold=True))
+
     for i, (name, r) in enumerate(rows):
         col = C[2] if r["change"] > 0 else C[7]
-        ya, yb = Y(r["pre_mean"]), Y(r["post_mean"])
         b.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" '
-                 'stroke-width="3"/>' % (x1, ya, x2, yb, col))
-        for x, yy in ((x1, ya), (x2, yb)):
+                 'stroke-width="3"/>' % (x1, ya[i], x2, yb[i], col))
+        for x, yy in ((x1, ya[i]), (x2, yb[i])):
             b.append('<circle cx="%d" cy="%.1f" r="6" fill="%s" stroke="%s" '
                      'stroke-width="2"/>' % (x, yy, col, SURFACE))
-        b.append(txt(x1 - 16, ya + 5, "%.2f (n=%d)" % (r["pre_mean"], r["pre_n"]),
+        # A leader line wherever a label had to move off its own point, so the
+        # reader can still tell which label belongs to which line.
+        if abs(la[i] - ya[i]) > 1:
+            b.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" '
+                     'stroke-width="1"/>' % (x1 - 10, ya[i], x1 - 16, la[i] - 4, GRID))
+        if abs(lb[i] - yb[i]) > 1:
+            b.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" '
+                     'stroke-width="1"/>' % (x2 + 10, yb[i], x2 + 16, lb[i] - 4, GRID))
+        b.append(txt(x1 - 20, la[i], "%.2f (n=%d)" % (r["pre_mean"], r["pre_n"]),
                      11, INK, "end"))
-        b.append(txt(x2 + 16, yb + 5, "%.2f (n=%d)" % (r["post_mean"], r["post_n"]),
+        b.append(txt(x2 + 20, lb[i], "%.2f (n=%d)" % (r["post_mean"], r["post_n"]),
                      11, INK))
-        b.append(txt(x2 + 120, yb + 5, "%+.2f  %s" % (r["change"], name), 13, col,
+        b.append(txt(x2 + 130, ln[i], "%+.2f  %s" % (r["change"], name), 13, col,
                      "start", bold=True))
+
     return svg(W, H, "\n".join(b),
                "The 2024 decline is not market-wide",
                "Written-review mean before and after, operators with at least 10 reviews "

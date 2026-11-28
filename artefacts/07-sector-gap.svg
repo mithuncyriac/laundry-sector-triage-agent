@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" font-family="Calibri,Segoe UI,sans-serif">
-<rect width="1000" height="460" fill="#fcfcfb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" font-family="Calibri,Segoe UI,sans-serif">
+<rect width="1000" height="510" fill="#fcfcfb"/>
 <text x="40" y="36" font-size="21" font-weight="bold" fill="#1F3B57">Every operator's written reviews are worse than its advertised rating</text>
 <text x="40" y="58" font-size="13" fill="#52514e">UAE App Store only, 1045 of 2862 reviews, operators with fewer than 20 omitted</text>
 <text x="210.0" y="92.0" font-size="11" fill="#52514e" text-anchor="start">written mean</text>
@@ -17,7 +17,7 @@
 <text x="630.0" y="398.0" font-size="11" fill="#8a8984" text-anchor="middle">4</text>
 <line x1="770.0" y1="108" x2="770.0" y2="382" stroke="#e3e2dd" stroke-width="1"/>
 <text x="770.0" y="398.0" font-size="11" fill="#8a8984" text-anchor="middle">5</text>
-<text x="490.0" y="414.0" font-size="11" fill="#8a8984" text-anchor="middle">stars</text>
+<text x="490.0" y="416.0" font-size="11" fill="#8a8984" text-anchor="middle">stars</text>
 <text x="186.0" y="137.0" font-size="13" fill="#0b0b0b" text-anchor="end">WashOn</text>
 <text x="186.0" y="151.0" font-size="10" fill="#8a8984" text-anchor="end">n=22</text>
 <line x1="381.8" y1="132.0" x2="723.8" y2="132.0" stroke="#e3e2dd" stroke-width="3"/>
@@ -66,7 +66,7 @@
 <text x="588.2" y="357.0" font-size="11" fill="#0b0b0b" text-anchor="end">3.79</text>
 <text x="720.4" y="357.0" font-size="11" fill="#0b0b0b" text-anchor="start">4.56</text>
 <text x="800.0" y="357.0" font-size="14" fill="#e34948" text-anchor="middle" font-weight="bold">0.77</text>
-<text x="40" y="416" font-size="11" fill="#8a8984">Not one exception, across six operators. Tapping a star is free; writing a paragraph costs five minutes,</text>
-<text x="40" y="431" font-size="11" fill="#8a8984">so the storefront number and the sentences are averages over two different populations of customer.</text>
-<text x="40" y="446" font-size="11" fill="#8a8984">Store ratings read on one day and they move. Source: analyse_sector.py --json, data/sector_findings.json.</text>
+<text x="40" y="466" font-size="11" fill="#8a8984">Not one exception, across six operators. Tapping a star is free; writing a paragraph costs five minutes,</text>
+<text x="40" y="481" font-size="11" fill="#8a8984">so the storefront number and the sentences are averages over two different populations of customer.</text>
+<text x="40" y="496" font-size="11" fill="#8a8984">Store ratings read on one day and they move. Source: analyse_sector.py --json, data/sector_findings.json.</text>
 </svg>
