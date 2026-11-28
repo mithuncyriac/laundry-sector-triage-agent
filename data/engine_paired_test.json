@@ -9,10 +9,21 @@
   "eval/G",
   "eval/H",
   "eval/I",
-  "eval/J"
+  "eval/J",
+  "holdout/A",
+  "holdout/B",
+  "holdout/C",
+  "holdout/D",
+  "holdout/E",
+  "holdout/F",
+  "holdout/G",
+  "holdout/H",
+  "holdout/I",
+  "holdout/J"
  ],
  "datasets": [
-  "eval"
+  "eval",
+  "holdout"
  ],
  "note": "Paired by schedule. A schedule is a seed and faults the same reviews the same way for every engine, so it is the unit.",
  "per_schedule": {
@@ -48,7 +59,17 @@
    "eval/G": 76.66666666666667,
    "eval/H": 58.064516129032256,
    "eval/I": 59.25925925925926,
-   "eval/J": 48.57142857142857
+   "eval/J": 48.57142857142857,
+   "holdout/A": 68.75,
+   "holdout/B": 50.0,
+   "holdout/C": 36.36363636363637,
+   "holdout/D": 58.8235294117647,
+   "holdout/E": 50.0,
+   "holdout/F": 35.294117647058826,
+   "holdout/G": 61.111111111111114,
+   "holdout/H": 64.28571428571429,
+   "holdout/I": 60.0,
+   "holdout/J": 42.10526315789474
   },
   "qwen-3.8-27b": {
    "eval/A": 71.42857142857143,
@@ -97,17 +118,17 @@
  },
  "pooled": {
   "gpt-oss-120b": 55.15021459227468,
-  "openai/gpt-oss-120b": 57.28476821192053,
+  "openai/gpt-oss-120b": 55.69892473118279,
   "qwen-3.8-27b": 55.38793103448276,
   "rules": 70.95652173913044
  },
  "rules_minus_models": {
-  "df": 9,
-  "mean": 15.4189,
-  "of": 10,
-  "rules_worse_in": 10,
-  "sd": 8.3628,
-  "se": 2.6446,
-  "t": 5.8304
+  "df": 19,
+  "mean": 15.6658,
+  "of": 20,
+  "rules_worse_in": 20,
+  "sd": 7.5967,
+  "se": 1.6987,
+  "t": 9.2224
  }
 }

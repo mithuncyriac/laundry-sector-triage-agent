@@ -201,19 +201,19 @@ independently seeded schedules.
 
 ![engine comparison](../artefacts/png/09-engine-credulity.png)
 
-| Plausible wrong value, pooled over 10 schedules | provider | silently wrong |
+| Plausible wrong value, 10 schedules each | eval, 60 reviews | holdout, 33 unseen |
 |---|---|---|
-| keyword rules | none | **271/377 — 71.9%** |
-| `gpt-oss-120b` | Cerebras | **171/303 — 56.4%** |
-| `gpt-oss-120b` | Groq | **173/302 — 57.3%** |
-| `qwen-3.8-27b` | Cerebras | **170/301 — 56.5%** |
+| keyword rules | **271/377 — 71.9%** | **137/198 — 69.2%** |
+| `gpt-oss-120b` on Cerebras | 171/303 — 56.4% | 86/163 — 52.8% |
+| `gpt-oss-120b` on Groq | 173/302 — 57.3% | 86/163 — 52.8% |
+| `qwen-3.8-27b` on Cerebras | 170/301 — 56.5% | 87/163 — 53.4% |
 
-Latency changed no decisions on any engine across 419 runs. Errors crashed every run
-on all three.
+Latency changed no decisions on any engine. Errors crashed every run on all four.
 
-**Paired by schedule, the dictionary is the more credulous engine in 10 of 10, mean
-+15.4 points, sd 8.4, t(9) = 5.8.** Pairing is the right unit because every schedule
-faults the same reviews in the same way for all three engines.
+**Paired by cell, a dataset and a seed together, the dictionary is the more credulous
+engine in 20 of 20, mean +15.7 points, sd 7.6, t(19) = 9.2.** The cell is the right
+unit because it faults the same reviews in the same way for every engine, and using two
+datasets stops the whole comparison resting on one set of 60 reviews.
 
 **A correction worth keeping.** With three schedules this said the gap was only a
 direction, on the grounds that the spread between schedules was wider than the gap
@@ -225,7 +225,7 @@ was no reason to stop at three except that three was what had been run.
 **The improvement does not amount to a fix.** A model classifier still carries a
 plausible lie through to a wrong decision in 56% of completed runs.
 
-### Three configurations, nine tenths of a point apart
+### Three configurations, under a point apart, on both datasets
 
 56.4%, 56.5%, 57.3%: two model families twenty times apart in size, and the same model
 served by two different companies. Running `gpt-oss-120b` on Groq as well as Cerebras
@@ -252,9 +252,9 @@ python agent/engine_paired_test.py      # the +15.7 points and the t statistic
 Model results are kept apart from the rules numbers by filename, because the published
 silent-failure rate is the rules engine's and `make_visuals.py` reads that one.
 
-**The provider confound is now controlled**, which it was not when this section was
-first written. What remains is the sample: ten schedules fix the schedule variance and
-do nothing about one dataset of 60 reviews.
+**The provider confound is controlled and the sample is no longer one dataset**, both
+of which were open when this section was first written. What remains is that both
+datasets are reviews of the same company.
 
 ## What broke while building it
 
