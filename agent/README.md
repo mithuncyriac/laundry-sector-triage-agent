@@ -193,35 +193,44 @@ it has cost nothing measured so far, and its benefit is unproven. A and B also
 disagree on the overall silent rate (46% vs 28%), which is what 60 reviews at a 30%
 fault rate should do.
 
-## Is a model any less gullible? No.
+## Is a model any less gullible? No, and two families agree about it.
 
 Added 28 Nov 2026. Every silent-failure figure above is the keyword dictionary being
-lied to, so the whole fault injection was run again with the model in the classifier's
-place and nothing else changed.
+lied to, so the whole fault injection was run again with a model in the classifier's
+place, twice, with two different model families and nothing else changed.
 
-| Plausible wrong value, tripwire on | rules | `qwen-3.8-27b` |
-|---|---|---|
-| schedule A | 33/44 — 75.0% | 25/35 — 71.4% |
-| schedule B | 29/39 — 74.4% | 20/33 — 60.6% |
-| schedule C | 15/29 — 51.7% | 8/24 — 33.3% |
-| **pooled** | **77/112 — 68.8%** | **53/92 — 57.6%** |
+![engine comparison](../artefacts/png/09-engine-credulity.png)
 
-Latency changed no decisions on either engine. Errors crashed every run on both.
+| Plausible wrong value, tripwire on | rules | `gpt-oss-120b` | `qwen-3.8-27b` |
+|---|---|---|---|
+| schedule A | 33/44 — 75.0% | 25/35 — 71.4% | 25/35 — 71.4% |
+| schedule B | 29/39 — 74.4% | 20/33 — 60.6% | 20/33 — 60.6% |
+| schedule C | 15/29 — 51.7% | 9/24 — 37.5% | 8/24 — 33.3% |
+| **pooled** | **77/112 — 68.8%** | **54/92 — 58.7%** | **53/92 — 57.6%** |
 
-**The model is not the fix, and the eleven-point gap is not a result.** The spread
-between seeded schedules is wider than the spread between engines: the dictionary runs
-51.7 to 75.0 across three draws, the model 33.3 to 71.4. What survives is the ranking,
-identical on both, and the conclusion that follows from it. A tool handed either
-classifier a plausible lie and neither noticed, because neither was ever asked to. The
-defect is in the harness.
+Latency changed no decisions on any engine. Errors crashed every run on all three.
+
+**The ten-point gap is a direction, not a result.** The spread between seeded
+schedules is wider than the spread between engines: the dictionary runs 51.7 to 75.0
+across three draws, the models 33.3 to 71.4.
+
+**The two models land within one case of each other, and not because they agree.**
+Run clean on the same 60 reviews they produce **the same category and the same routing
+decision on 45 of 60, so they disagree on 15, a quarter of the set.** Two families
+twenty times apart in size, routing a quarter of this dataset differently, are equally
+easy to lie to. Credulity here is not a property of the classifier.
 
 ```bash
 python agent/fault_injection.py --engine llm --llm-model qwen-3.8-27b --schedule A --json
+python agent/fault_injection.py --engine llm --llm-model gpt-oss-120b --schedule A --json
 python agent/fault_summary.py --model=qwen-3.8-27b
 ```
 
 Results are kept apart from the rules numbers by filename, because the published
 silent-failure rate is the rules engine's and `make_visuals.py` reads that one.
+
+**One confound worth stating.** Both models are served by Cerebras, so anything
+provider-level would appear in both and cannot be separated from here.
 
 ## What broke while building it
 

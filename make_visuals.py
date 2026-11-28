@@ -26,6 +26,7 @@ Palette: the validated 8-hue categorical set, used in fixed slot order, never
 cycled. Single-series charts carry no legend and are direct-labelled.
 """
 
+import io
 import json
 import os
 from xml.sax.saxutils import escape
@@ -493,6 +494,84 @@ def write_sector_charts():
     write("07-sector-gap.svg", chart_sector_gap(sf))
     write("08-sector-trend.svg", chart_sector_trend(sf))
 
+def chart_engine_credulity(summaries):
+    """One row per engine, one dot per seeded schedule, plus the pooled rate.
+
+    The point of this chart is a limitation, not a finding. Laid out as a table
+    the three engines look ordered. Laid out as dots the three schedules for any
+    one engine spread further than the engines spread from each other, which is
+    the honest reading and the reason the write-up reports a direction rather
+    than a result. Added 28 Nov 2026.
+    """
+    # Positions fixed off the last row, not measured back from H. Deriving them
+    # from the canvas height is what put the "stars" label on the footnotes in
+    # 07-sector-gap, and the first version of THIS chart made the same mistake:
+    # ticks at H-52 against a footnote block starting at H-59. check_figures.py
+    # caught it, which is the whole reason that script exists.
+    L, PW = 250, 560
+    last = 136 + (len(summaries) - 1) * 92
+    GRID_B = last + 34
+    TICK_Y = GRID_B + 18
+    CAP_Y = TICK_Y + 18
+    W, H = 1000, CAP_Y + 89
+
+    def X(pct):
+        return L + pct / 100.0 * PW
+
+    b = [txt(L, 86, "one dot per seeded schedule", 11, INK2),
+         '<circle cx="%d" cy="82" r="5" fill="%s"/>' % (L - 14, MUTED),
+         txt(L + 190, 86, "pooled", 11, INK2),
+         '<rect x="%d" y="76" width="4" height="12" fill="%s"/>' % (L + 176, C[7])]
+    for t in (0, 25, 50, 75, 100):
+        b.append('<line x1="%.1f" y1="104" x2="%.1f" y2="%d" stroke="%s" '
+                 'stroke-width="1"/>' % (X(t), X(t), GRID_B, GRID))
+        b.append(txt(X(t), TICK_Y, "%d%%" % t, 11, MUTED, "middle"))
+    b.append(txt(L + PW / 2, CAP_Y, "of completed runs, silently wrong", 11, MUTED,
+                 "middle"))
+
+    for i, (name, note, per, pooled, live) in enumerate(summaries):
+        y = 136 + i * 92
+        b.append(txt(L - 28, y + 4, name, 14, INK, "end", bold=True))
+        b.append(txt(L - 28, y + 22, note, 10.5, MUTED, "end"))
+        lo, hi = min(per), max(per)
+        b.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" '
+                 'stroke-width="3"/>' % (X(lo), y, X(hi), y, GRID))
+        for v in per:
+            b.append('<circle cx="%.1f" cy="%.1f" r="6" fill="%s"/>' % (X(v), y, MUTED))
+        b.append('<rect x="%.1f" y="%.1f" width="4" height="26" fill="%s"/>'
+                 % (X(pooled) - 2, y - 13, C[7]))
+        b.append(txt(X(hi) + 18, y + 5, "%.1f%% pooled, n=%d" % (pooled, live), 12,
+                     C[7], "start", bold=True))
+        b.append(txt(X(lo) - 14, y + 5, "%.1f" % lo, 10.5, MUTED, "end"))
+    return svg(W, H, "\n".join(b),
+               "Swapping the classifier does not fix the silent failure",
+               "Plausible wrong value injected at a tool, tripwire on, three "
+               "independently seeded schedules",
+               ["Read the spread, not the order. For any one engine the three schedules sit further apart than",
+                "the engines sit from each other, so the gap between engines is a direction and not a result.",
+                "Latency changed no decisions on any engine and injected errors crashed every run on all of them.",
+                "Source: agent/fault_injection.py --engine, pooled by agent/fault_summary.py."])
+
+
+def write_engine_chart():
+    import glob
+    rows = []
+    for f in sorted(glob.glob(os.path.join(DATA, "fault_summary*.json"))):
+        d = json.load(io.open(f, encoding="utf-8"))
+        eng = d.get("engine", "rules")
+        per = d["by_fault_per_schedule"]["wrong"]
+        rates = [per[s]["silent_rate"] for s in d["schedules"]]
+        w = d["by_fault_pooled"]["wrong"]
+        note = ("keyword dictionary" if eng == "rules" else "model in the classifier")
+        rows.append((eng, note, rates, w["rate"], w["live"]))
+    if len(rows) < 2:
+        print("  (skipped 09: need at least two engines; run "
+              "agent/fault_injection.py --engine llm)")
+        return
+    rows.sort(key=lambda r: -r[3])
+    write("09-engine-credulity.svg", chart_engine_credulity(rows))
+
+
 def write_fault_chart():
     """Draw the pooled three-schedule result when it exists, one schedule otherwise.
 
@@ -536,6 +615,7 @@ def main():
     write("02-four-surfaces.svg", chart_four_surfaces())
     write("03-complaint-shift.svg", chart_complaint_shift(f))
     write_fault_chart()
+    write_engine_chart()
     write_sector_charts()
     write("05-sipoc.svg", sipoc())
     write("06-value-stream-map.svg", value_stream_map())
