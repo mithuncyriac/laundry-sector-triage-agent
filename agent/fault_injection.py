@@ -183,7 +183,12 @@ def main():
     ap.add_argument("--schedule", default="A",
                     help="A was used while building. B and C were never looked at.")
     ap.add_argument("--rate", type=float, default=0.30)
-    ap.add_argument("--set", default="eval", choices=["eval", "holdout"])
+    ap.add_argument("--set", default="eval",
+                    choices=["eval", "holdout", "sector", "offdomain"],
+                    help="eval and holdout are one operator in two time "
+                         "periods. sector is seven other laundry operators, "
+                         "offdomain is four apps with no custody of the "
+                         "customer's goods. See agent/build_transfer_sets.py.")
     ap.add_argument("--json", action="store_true",
                     help="also write data/fault_findings.json for the charts")
     # Every silent-failure figure in this repo is the RULES engine being lied
@@ -200,9 +205,12 @@ def main():
         print("engine=llm  provider=%s  model=%s"
               % (cfg["provider"], cfg["model"]))
 
-    path = os.path.join(HERE, "eval_set.csv" if args.set == "eval" else "holdout_set.csv")
+    path = os.path.join(HERE, "%s_set.csv" % args.set)
     if not os.path.exists(path):
-        sys.exit("Run: python agent/build_eval_set.py")
+        sys.exit("missing %s\nRun: python agent/%s" % (
+            os.path.basename(path),
+            "build_eval_set.py" if args.set in ("eval", "holdout")
+            else "build_transfer_sets.py"))
     rows = load(path)
 
     print("=" * 78)

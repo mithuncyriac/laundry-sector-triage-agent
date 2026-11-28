@@ -19,11 +19,22 @@
   "holdout/G",
   "holdout/H",
   "holdout/I",
-  "holdout/J"
+  "holdout/J",
+  "sector/A",
+  "sector/B",
+  "sector/C",
+  "sector/D",
+  "sector/E",
+  "sector/F",
+  "sector/G",
+  "sector/H",
+  "sector/I",
+  "sector/J"
  ],
  "datasets": [
   "eval",
-  "holdout"
+  "holdout",
+  "sector"
  ],
  "note": "Paired by schedule. A schedule is a seed and faults the same reviews the same way for every engine, so it is the unit.",
  "per_schedule": {
@@ -47,7 +58,17 @@
    "holdout/G": 61.111111111111114,
    "holdout/H": 64.28571428571429,
    "holdout/I": 60.0,
-   "holdout/J": 42.10526315789474
+   "holdout/J": 42.10526315789474,
+   "sector/A": 68.75,
+   "sector/B": 61.904761904761905,
+   "sector/C": 51.351351351351354,
+   "sector/D": 46.15384615384615,
+   "sector/E": 53.333333333333336,
+   "sector/F": 47.05882352941177,
+   "sector/G": 78.04878048780488,
+   "sector/H": 45.945945945945944,
+   "sector/I": 55.55555555555556,
+   "sector/J": 50.943396226415096
   },
   "openai/gpt-oss-120b": {
    "eval/A": 71.42857142857143,
@@ -69,7 +90,17 @@
    "holdout/G": 61.111111111111114,
    "holdout/H": 64.28571428571429,
    "holdout/I": 60.0,
-   "holdout/J": 42.10526315789474
+   "holdout/J": 42.10526315789474,
+   "sector/A": 70.2127659574468,
+   "sector/B": 61.904761904761905,
+   "sector/C": 50.0,
+   "sector/D": 46.15384615384615,
+   "sector/E": 55.55555555555556,
+   "sector/F": 51.515151515151516,
+   "sector/G": 78.04878048780488,
+   "sector/H": 48.648648648648646,
+   "sector/I": 55.55555555555556,
+   "sector/J": 50.943396226415096
   },
   "qwen-3.8-27b": {
    "eval/A": 71.42857142857143,
@@ -91,7 +122,17 @@
    "holdout/G": 61.111111111111114,
    "holdout/H": 64.28571428571429,
    "holdout/I": 60.0,
-   "holdout/J": 42.10526315789474
+   "holdout/J": 42.10526315789474,
+   "sector/A": 70.2127659574468,
+   "sector/B": 63.41463414634146,
+   "sector/C": 47.36842105263158,
+   "sector/D": 46.15384615384615,
+   "sector/E": 55.55555555555556,
+   "sector/F": 42.42424242424242,
+   "sector/G": 75.60975609756098,
+   "sector/H": 51.351351351351354,
+   "sector/I": 55.55555555555556,
+   "sector/J": 50.943396226415096
   },
   "rules": {
    "eval/A": 75.0,
@@ -113,22 +154,32 @@
    "holdout/G": 70.0,
    "holdout/H": 73.6842105263158,
    "holdout/I": 73.6842105263158,
-   "holdout/J": 52.38095238095238
+   "holdout/J": 52.38095238095238,
+   "sector/A": 70.6896551724138,
+   "sector/B": 71.15384615384616,
+   "sector/C": 54.166666666666664,
+   "sector/D": 64.15094339622641,
+   "sector/E": 60.65573770491803,
+   "sector/F": 63.04347826086956,
+   "sector/G": 79.62962962962963,
+   "sector/H": 61.224489795918366,
+   "sector/I": 71.42857142857143,
+   "sector/J": 63.333333333333336
   }
  },
  "pooled": {
-  "gpt-oss-120b": 55.15021459227468,
-  "openai/gpt-oss-120b": 55.69892473118279,
-  "qwen-3.8-27b": 55.38793103448276,
-  "rules": 70.95652173913044
+  "gpt-oss-120b": 55.693348365276215,
+  "openai/gpt-oss-120b": 56.38418079096045,
+  "qwen-3.8-27b": 55.83238958097395,
+  "rules": 68.61510791366906
  },
  "rules_minus_models": {
-  "df": 19,
-  "mean": 15.6658,
-  "of": 20,
-  "rules_worse_in": 20,
-  "sd": 7.5967,
-  "se": 1.6987,
-  "t": 9.2224
+  "df": 29,
+  "mean": 13.6911,
+  "of": 30,
+  "rules_worse_in": 30,
+  "sd": 7.5765,
+  "se": 1.3833,
+  "t": 9.8977
  }
 }

@@ -522,7 +522,7 @@ def chart_engine_credulity(summaries, n_sched):
     def X(pct):
         return L + pct / 100.0 * PW
 
-    b = [txt(L, 86, "one dot per seeded schedule", 11, INK2),
+    b = [txt(L, 86, "one dot per dataset and seed", 11, INK2),
          '<circle cx="%d" cy="82" r="5" fill="%s"/>' % (L - 14, MUTED),
          txt(L + 190, 86, "pooled", 11, INK2),
          '<rect x="%d" y="76" width="4" height="12" fill="%s"/>' % (L + 176, C[7])]
@@ -549,32 +549,76 @@ def chart_engine_credulity(summaries, n_sched):
         b.append(txt(X(lo) - 14, y + 5, "%.1f" % lo, 10.5, MUTED, "end"))
     return svg(W, H, "\n".join(b),
                "Swapping the classifier does not fix the silent failure",
-               "Plausible wrong value injected at a tool, tripwire on, %d "
-               "independently seeded schedules" % n_sched,
-               ["Paired by schedule, because every schedule faults the same reviews the same way for all three",
-                "engines: the dictionary is the more credulous one in 10 of 10, mean +15.7 points, t(9) = 5.9.",
+               "Plausible wrong value injected at a tool, tripwire on, %s" % n_sched,
+               ["Paired by dataset and seed, because a cell faults the same reviews the same way for every",
+                "engine: the dictionary is the more credulous one in %d of %d, mean +%.1f points, t(%d) = %.2f." % (
+                    PAIRED["rules_worse_in"], PAIRED["of"], PAIRED["mean"],
+                    PAIRED["df"], PAIRED["t"]),
                 "Latency changed no decisions on any engine and injected errors crashed every run on all of them.",
-                "Source: agent/fault_injection.py --engine, pooled by agent/fault_summary.py."])
+                "Source: agent/fault_injection.py --engine --set, paired by agent/engine_paired_test.py."])
+
+
+PAIRED = {"rules_worse_in": 0, "of": 0, "mean": 0.0, "df": 0, "t": 0.0}
+
+# The same model served by two companies is the provider control, and the chart
+# said so nowhere: the rows read "gpt-oss-120b" and "openai/gpt-oss-120b",
+# which looks like two models to anyone who has not read the method.
+LABELS = {
+    "rules": ("rules", "keyword dictionary"),
+    "gpt-oss-120b": ("gpt-oss-120b", "model in the classifier, Cerebras"),
+    "openai/gpt-oss-120b": ("gpt-oss-120b", "model in the classifier, Groq"),
+    "qwen-3.8-27b": ("qwen-3.8-27b", "model in the classifier, Cerebras"),
+}
 
 
 def write_engine_chart():
+    """One row per ENGINE, one dot per cell, across every dataset.
+
+    Until 28 Nov 2026 this globbed data/fault_summary*.json and made one row per
+    FILE. That was right while there was one file per engine. With three
+    datasets there are twelve files and four engines, so it would have drawn
+    `rules` three times and labelled three different datasets with one name. The
+    grouping key is the engine; the dataset is what the dots are.
+
+    The footnote figures are read from data/engine_paired_test.json rather than
+    typed, because they were typed once and went stale twice: the caption still
+    said 10 of 10 and t(9) = 5.9 after the test had moved to 20 cells and then
+    to 30.
+    """
     import glob
-    rows = []
+    global PAIRED
+    pt_path = os.path.join(DATA, "engine_paired_test.json")
+    if not os.path.exists(pt_path):
+        print("  (skipped 09: run agent/engine_paired_test.py first)")
+        return
+    pt = json.load(io.open(pt_path, encoding="utf-8"))
+    PAIRED = dict(pt["rules_minus_models"])
+
+    live, silent = {}, {}
     for f in sorted(glob.glob(os.path.join(DATA, "fault_summary*.json"))):
         d = json.load(io.open(f, encoding="utf-8"))
-        eng = d.get("engine", "rules")
-        per = d["by_fault_per_schedule"]["wrong"]
-        rates = [per[s]["silent_rate"] for s in d["schedules"]]
         w = d["by_fault_pooled"]["wrong"]
-        note = ("keyword dictionary" if eng == "rules" else "model in the classifier")
-        rows.append((eng, note, rates, w["rate"], w["live"]))
-        n_sched = len(d["schedules"])
+        eng = d.get("engine", "rules")
+        live[eng] = live.get(eng, 0) + w["live"]
+        silent[eng] = silent.get(eng, 0) + w["silent"]
+
+    cells = pt["cells"]
+    rows = []
+    for eng, per in pt["per_schedule"].items():
+        rates = [per[c] for c in cells if c in per]
+        if len(rates) != len(cells) or eng not in live:
+            continue
+        name, note = LABELS.get(eng, (eng, "model in the classifier"))
+        rows.append((name, note, rates,
+                     100.0 * silent[eng] / live[eng], live[eng]))
     if len(rows) < 2:
         print("  (skipped 09: need at least two engines; run "
               "agent/fault_injection.py --engine llm)")
         return
     rows.sort(key=lambda r: -r[3])
-    write("09-engine-credulity.svg", chart_engine_credulity(rows, n_sched))
+    label = "%d seeded draws across %d datasets" % (len(cells),
+                                                    len(pt["datasets"]))
+    write("09-engine-credulity.svg", chart_engine_credulity(rows, label))
 
 
 def write_fault_chart():
