@@ -1,0 +1,80 @@
+{
+  "schedule": "B",
+  "rate": 0.3,
+  "set": "eval",
+  "engine": "llm",
+  "model": "qwen-3.8-27b",
+  "n": 60,
+  "tripwire_off": {
+    "n": 60,
+    "faulted": 34,
+    "crashed": 9,
+    "live": 25,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "misroute": 6,
+    "misroute_caught": 0,
+    "silent": 6,
+    "false_alarms": 0,
+    "silent_rate": 24.0
+  },
+  "tripwire_on": {
+    "n": 60,
+    "faulted": 34,
+    "crashed": 9,
+    "live": 25,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "misroute": 6,
+    "misroute_caught": 1,
+    "silent": 5,
+    "false_alarms": 0,
+    "silent_rate": 20.0
+  },
+  "by_type": {
+    "latency": {
+      "n": 60,
+      "faulted": 34,
+      "crashed": 0,
+      "live": 34,
+      "esc_lost": 0,
+      "esc_lost_caught": 0,
+      "esc_lost_silent": 0,
+      "misroute": 0,
+      "misroute_caught": 0,
+      "silent": 0,
+      "false_alarms": 0,
+      "silent_rate": 0.0
+    },
+    "error": {
+      "n": 60,
+      "faulted": 34,
+      "crashed": 34,
+      "live": 0,
+      "esc_lost": 0,
+      "esc_lost_caught": 0,
+      "esc_lost_silent": 0,
+      "misroute": 0,
+      "misroute_caught": 0,
+      "silent": 0,
+      "false_alarms": 0,
+      "silent_rate": 0.0
+    },
+    "wrong": {
+      "n": 60,
+      "faulted": 34,
+      "crashed": 1,
+      "live": 33,
+      "esc_lost": 1,
+      "esc_lost_caught": 0,
+      "esc_lost_silent": 1,
+      "misroute": 20,
+      "misroute_caught": 1,
+      "silent": 20,
+      "false_alarms": 0,
+      "silent_rate": 60.60606060606061
+    }
+  }
+}

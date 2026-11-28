@@ -2,6 +2,8 @@
   "schedule": "A",
   "rate": 0.3,
   "set": "eval",
+  "engine": "rules",
+  "model": null,
   "n": 60,
   "tripwire_off": {
     "n": 60,

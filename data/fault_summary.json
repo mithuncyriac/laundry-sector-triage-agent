@@ -153,6 +153,7 @@
    "silent": 77
   }
  },
+ "engine": "rules",
  "esc_lost": {
   "per_schedule": {
    "A": {

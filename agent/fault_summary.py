@@ -34,8 +34,12 @@ SCHEDULES = ("A", "B", "C")
 UNSEEN = ("B", "C")
 
 
+TAG = ""          # set from --model
+
+
 def load(s):
-    name = "fault_findings.json" if s == "A" else "fault_findings_%s.json" % s
+    name = ("fault_findings%s.json" % TAG if s == "A"
+            else "fault_findings%s_%s.json" % (TAG, s))
     p = os.path.join(DATA, name)
     if not os.path.exists(p):
         sys.exit("missing %s\nrun: python agent/fault_injection.py --schedule %s --json"
@@ -51,11 +55,18 @@ def pct(k, n):
 
 
 def main():
+    global TAG
+    model = None
+    for a in sys.argv[1:]:
+        if a.startswith("--model="):
+            model = a.split("=", 1)[1]
+            TAG = "_" + model.replace(".", "_")
     runs = {s: load(s) for s in SCHEDULES}
     seen = {s: runs[s]["by_type"] for s in SCHEDULES}
 
     print("=" * 74)
     print("FAULT INJECTION, POOLED OVER %d SEEDED SCHEDULES" % len(SCHEDULES))
+    print("engine: %s" % (model or "rules"))
     print("=" * 74)
     print("%d reviews per schedule, %g%% fault rate, tripwire on."
           % (runs["A"]["n"], 100 * runs["A"]["rate"]))
@@ -106,6 +117,7 @@ def main():
         "unseen_schedules": list(UNSEEN),
         "reviews_per_schedule": runs["A"]["n"],
         "fault_rate": runs["A"]["rate"],
+        "engine": model or "rules",
         "by_fault_pooled": totals,
         "by_fault_per_schedule": {t: {s: seen[s][t] for s in SCHEDULES}
                                   for t in ("latency", "error", "wrong")},
@@ -121,10 +133,10 @@ def main():
             s: {"no_check": runs[s]["tripwire_off"]["silent_rate"],
                 "tripwire": runs[s]["tripwire_on"]["silent_rate"]} for s in SCHEDULES},
     }
-    dest = os.path.join(DATA, "fault_summary.json")
+    dest = os.path.join(DATA, "fault_summary%s.json" % TAG)
     with io.open(dest, "w", encoding="utf-8") as fh:
         fh.write(json.dumps(out, indent=1, sort_keys=True))
-    print("\nwrote data/fault_summary.json")
+    print("\nwrote data/fault_summary%s.json" % TAG)
 
 
 if __name__ == "__main__":

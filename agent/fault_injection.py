@@ -54,7 +54,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from triage_agent import POLICY, run_triage  # noqa: E402
+from triage_agent import (LLM, POLICY, configure_llm, run_triage,  # noqa: E402
+                          save_llm_cache)
 
 FAULT_TYPES = ("latency", "error", "wrong")
 CATEGORIES = list(POLICY.keys())
@@ -114,7 +115,7 @@ def decision(out):
     return (out["status"], out["owner"])
 
 
-def run(rows, schedule, rate, tripwire, types=FAULT_TYPES):
+def run(rows, schedule, rate, tripwire, types=FAULT_TYPES, engine="rules"):
     """Compare a clean run with a faulted run, review by review.
 
     Decision changes are NOT all equal, so they are counted separately:
@@ -134,10 +135,11 @@ def run(rows, schedule, rate, tripwire, types=FAULT_TYPES):
 
     for i, r in enumerate(rows):
         text, rating = r["text"], int(r["rating"])
-        clean = run_triage(text, rating, tripwire=tripwire)
+        clean = run_triage(text, rating, engine=engine, tripwire=tripwire)
         inj = FaultInjector(schedule=schedule, rate=rate, review_idx=i, types=types)
         try:
-            dirty = run_triage(text, rating, injector=inj, tripwire=tripwire)
+            dirty = run_triage(text, rating, engine=engine,
+                               injector=inj, tripwire=tripwire)
         except Exception:
             faulted += 1
             crashed += 1
@@ -183,7 +185,19 @@ def main():
     ap.add_argument("--set", default="eval", choices=["eval", "holdout"])
     ap.add_argument("--json", action="store_true",
                     help="also write data/fault_findings.json for the charts")
+    # Every silent-failure figure in this repo is the RULES engine being lied
+    # to. Whether a model is more or less credulous when its own tools lie is a
+    # different question and a better one. Added 28 Nov 2026.
+    ap.add_argument("--engine", default="rules", choices=["rules", "llm"])
+    ap.add_argument("--llm-provider", default=None)
+    ap.add_argument("--llm-model", default=None)
+    ap.add_argument("--llm-rpm", type=int, default=None)
     args = ap.parse_args()
+
+    if args.engine == "llm":
+        cfg = configure_llm(args.llm_provider, args.llm_model, args.llm_rpm)
+        print("engine=llm  provider=%s  model=%s"
+              % (cfg["provider"], cfg["model"]))
 
     path = os.path.join(HERE, "eval_set.csv" if args.set == "eval" else "holdout_set.csv")
     if not os.path.exists(path):
@@ -197,8 +211,8 @@ def main():
     print("\nEach review is run clean, then again with faults in front of its tools.")
     print("A SILENT failure is a changed decision that nothing flagged.\n")
 
-    off = run(rows, args.schedule, args.rate, tripwire=False)
-    on = run(rows, args.schedule, args.rate, tripwire=True)
+    off = run(rows, args.schedule, args.rate, tripwire=False, engine=args.engine)
+    on = run(rows, args.schedule, args.rate, tripwire=True, engine=args.engine)
 
     print("  %-26s %4s   %7s   %8s   %8s   %s"
           % ("", "live", "crashed", "esc-lost", "misroute", "silent"))
@@ -222,7 +236,8 @@ def main():
 
     print("\n4. BY FAULT TYPE (tripwire on)")
     for t in FAULT_TYPES:
-        r = run(rows, args.schedule, args.rate, tripwire=True, types=(t,))
+        r = run(rows, args.schedule, args.rate, tripwire=True, types=(t,),
+            engine=args.engine)
         show(t, r)
     print("\n   latency is the control: it must change nothing.")
     print("   error is LOUD. It crashes the run, so you find out at once. Cheap.")
@@ -231,20 +246,30 @@ def main():
     if args.json:
         import json
         out = {"schedule": args.schedule, "rate": args.rate, "set": args.set,
+               "engine": args.engine,
+               "model": LLM["model"] if args.engine == "llm" else None,
                "n": len(rows), "tripwire_off": off, "tripwire_on": on,
-               "by_type": {t: run(rows, args.schedule, args.rate, True, (t,))
+               "by_type": {t: run(rows, args.schedule, args.rate, True, (t,),
+                                 engine=args.engine)
                            for t in FAULT_TYPES}}
         # One filename per schedule. Until 27 Nov 2026 every schedule wrote to
         # the same file, so `--schedule C --json` silently replaced the numbers
         # make_visuals.py draws from, and the chart would have disagreed with
         # the text with nothing raising an error. Schedule A keeps the plain
         # name because that is the file the charts read.
-        name = ("fault_findings.json" if args.schedule == "A"
-                else "fault_findings_%s.json" % args.schedule)
+        # And one per ENGINE as well, added 28 Nov 2026. A model run must not
+        # overwrite the rules numbers: make_visuals.py reads the plain name,
+        # and the published silent-failure rate is the rules engine's.
+        tag = "" if args.engine == "rules" else "_" + LLM["model"].replace(".", "_")
+        name = ("fault_findings%s.json" % tag if args.schedule == "A"
+                else "fault_findings%s_%s.json" % (tag, args.schedule))
         dest = os.path.join(os.path.dirname(HERE), "data", name)
         with open(dest, "w", encoding="utf-8") as fh:
             json.dump(out, fh, indent=2)
         print("\n  wrote data/%s" % name)
+
+    if args.engine == "llm":
+        save_llm_cache()
 
     print("\n" + "=" * 78)
     print("""LIMITS

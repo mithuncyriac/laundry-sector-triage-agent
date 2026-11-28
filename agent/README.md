@@ -193,6 +193,36 @@ it has cost nothing measured so far, and its benefit is unproven. A and B also
 disagree on the overall silent rate (46% vs 28%), which is what 60 reviews at a 30%
 fault rate should do.
 
+## Is a model any less gullible? No.
+
+Added 28 Nov 2026. Every silent-failure figure above is the keyword dictionary being
+lied to, so the whole fault injection was run again with the model in the classifier's
+place and nothing else changed.
+
+| Plausible wrong value, tripwire on | rules | `qwen-3.8-27b` |
+|---|---|---|
+| schedule A | 33/44 — 75.0% | 25/35 — 71.4% |
+| schedule B | 29/39 — 74.4% | 20/33 — 60.6% |
+| schedule C | 15/29 — 51.7% | 8/24 — 33.3% |
+| **pooled** | **77/112 — 68.8%** | **53/92 — 57.6%** |
+
+Latency changed no decisions on either engine. Errors crashed every run on both.
+
+**The model is not the fix, and the eleven-point gap is not a result.** The spread
+between seeded schedules is wider than the spread between engines: the dictionary runs
+51.7 to 75.0 across three draws, the model 33.3 to 71.4. What survives is the ranking,
+identical on both, and the conclusion that follows from it. A tool handed either
+classifier a plausible lie and neither noticed, because neither was ever asked to. The
+defect is in the harness.
+
+```bash
+python agent/fault_injection.py --engine llm --llm-model qwen-3.8-27b --schedule A --json
+python agent/fault_summary.py --model=qwen-3.8-27b
+```
+
+Results are kept apart from the rules numbers by filename, because the published
+silent-failure rate is the rules engine's and `make_visuals.py` reads that one.
+
 ## What broke while building it
 
 This section matters more than the score.
