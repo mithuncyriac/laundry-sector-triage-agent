@@ -201,17 +201,18 @@ independently seeded schedules.
 
 ![engine comparison](../artefacts/png/09-engine-credulity.png)
 
-| Plausible wrong value, pooled over 10 schedules | silently wrong |
-|---|---|
-| keyword rules | **271/377 — 71.9%** |
-| `gpt-oss-120b` | **171/303 — 56.4%** |
-| `qwen-3.8-27b` | **170/301 — 56.5%** |
+| Plausible wrong value, pooled over 10 schedules | provider | silently wrong |
+|---|---|---|
+| keyword rules | none | **271/377 — 71.9%** |
+| `gpt-oss-120b` | Cerebras | **171/303 — 56.4%** |
+| `gpt-oss-120b` | Groq | **173/302 — 57.3%** |
+| `qwen-3.8-27b` | Cerebras | **170/301 — 56.5%** |
 
 Latency changed no decisions on any engine across 419 runs. Errors crashed every run
 on all three.
 
 **Paired by schedule, the dictionary is the more credulous engine in 10 of 10, mean
-+15.7 points, sd 8.5, t(9) = 5.9.** Pairing is the right unit because every schedule
++15.4 points, sd 8.4, t(9) = 5.8.** Pairing is the right unit because every schedule
 faults the same reviews in the same way for all three engines.
 
 **A correction worth keeping.** With three schedules this said the gap was only a
@@ -224,10 +225,12 @@ was no reason to stop at three except that three was what had been run.
 **The improvement does not amount to a fix.** A model classifier still carries a
 plausible lie through to a wrong decision in 56% of completed runs.
 
-### Two families, one tenth of a point apart
+### Three configurations, nine tenths of a point apart
 
-`qwen-3.8-27b` 56.5%, `gpt-oss-120b` 56.4%, on about 300 completed runs each, between
-models twenty times apart in size.
+56.4%, 56.5%, 57.3%: two model families twenty times apart in size, and the same model
+served by two different companies. Running `gpt-oss-120b` on Groq as well as Cerebras
+was the control for the obvious objection, that both models sat behind one provider.
+Same model, different company, different hardware, 0.9 points.
 
 That could simply mean the test cannot see the classifier, since an injected wrong
 value replaces whatever it said. So the two were compared with nothing injected: on 93
@@ -249,8 +252,9 @@ python agent/engine_paired_test.py      # the +15.7 points and the t statistic
 Model results are kept apart from the rules numbers by filename, because the published
 silent-failure rate is the rules engine's and `make_visuals.py` reads that one.
 
-**One confound.** Both models are served by Cerebras, so anything provider-level would
-appear in both and cannot be separated from here.
+**The provider confound is now controlled**, which it was not when this section was
+first written. What remains is the sample: ten schedules fix the schedule variance and
+do nothing about one dataset of 60 reviews.
 
 ## What broke while building it
 

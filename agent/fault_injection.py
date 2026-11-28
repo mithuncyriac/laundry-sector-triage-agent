@@ -47,6 +47,7 @@ import argparse
 import csv
 import hashlib
 import os
+import re
 import random
 import sys
 import time
@@ -260,7 +261,7 @@ def main():
         # And one per ENGINE as well, added 28 Nov 2026. A model run must not
         # overwrite the rules numbers: make_visuals.py reads the plain name,
         # and the published silent-failure rate is the rules engine's.
-        tag = "" if args.engine == "rules" else "_" + LLM["model"].replace(".", "_")
+        tag = "" if args.engine == "rules" else "_" + re.sub(r"[^A-Za-z0-9-]", "_", LLM["model"])
         name = ("fault_findings%s.json" % tag if args.schedule == "A"
                 else "fault_findings%s_%s.json" % (tag, args.schedule))
         dest = os.path.join(os.path.dirname(HERE), "data", name)

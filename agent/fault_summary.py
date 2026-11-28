@@ -26,6 +26,7 @@ so the "unseen" column is the honest one.
 import io
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -66,7 +67,7 @@ def main():
     for a in sys.argv[1:]:
         if a.startswith("--model="):
             model = a.split("=", 1)[1]
-            TAG = "_" + model.replace(".", "_")
+            TAG = "_" + re.sub(r"[^A-Za-z0-9-]", "_", model)
     have = [x for x in SCHEDULES
             if os.path.exists(os.path.join(DATA, ("fault_findings%s.json" % TAG)
                               if x == "A" else "fault_findings%s_%s.json" % (TAG, x)))]
