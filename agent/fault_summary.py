@@ -63,11 +63,15 @@ def pct(k, n):
 
 def main():
     global TAG
-    model = None
+    model, dset = None, "eval"
     for a in sys.argv[1:]:
         if a.startswith("--model="):
             model = a.split("=", 1)[1]
             TAG = "_" + re.sub(r"[^A-Za-z0-9-]", "_", model)
+        if a.startswith("--set="):
+            dset = a.split("=", 1)[1]
+    if dset != "eval":
+        TAG += "_" + dset
     have = [x for x in SCHEDULES
             if os.path.exists(os.path.join(DATA, ("fault_findings%s.json" % TAG)
                               if x == "A" else "fault_findings%s_%s.json" % (TAG, x)))]
@@ -81,7 +85,7 @@ def main():
 
     print("=" * 74)
     print("FAULT INJECTION, POOLED OVER %d SEEDED SCHEDULES" % len(sched))
-    print("engine: %s" % (model or "rules"))
+    print("engine: %s   dataset: %s" % (model or "rules", dset))
     print("=" * 74)
     print("%d reviews per schedule, %g%% fault rate, tripwire on."
           % (runs["A"]["n"], 100 * runs["A"]["rate"]))
@@ -133,6 +137,7 @@ def main():
         "reviews_per_schedule": runs["A"]["n"],
         "fault_rate": runs["A"]["rate"],
         "engine": model or "rules",
+        "set": dset,
         "by_fault_pooled": totals,
         "by_fault_per_schedule": {t: {s: seen[s][t] for s in sched}
                                   for t in ("latency", "error", "wrong")},

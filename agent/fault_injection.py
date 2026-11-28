@@ -261,7 +261,14 @@ def main():
         # And one per ENGINE as well, added 28 Nov 2026. A model run must not
         # overwrite the rules numbers: make_visuals.py reads the plain name,
         # and the published silent-failure rate is the rules engine's.
+        # The tag carries BOTH the engine and the dataset. It used to carry only
+        # the engine, so `--set holdout` would have overwritten the eval results
+        # with no error: the third time this file has had a silent-clobber bug,
+        # after one per schedule and one per engine. Fixed 28 Nov 2026 before the
+        # holdout was ever run, rather than after.
         tag = "" if args.engine == "rules" else "_" + re.sub(r"[^A-Za-z0-9-]", "_", LLM["model"])
+        if args.set != "eval":
+            tag += "_" + args.set
         name = ("fault_findings%s.json" % tag if args.schedule == "A"
                 else "fault_findings%s_%s.json" % (tag, args.schedule))
         dest = os.path.join(os.path.dirname(HERE), "data", name)

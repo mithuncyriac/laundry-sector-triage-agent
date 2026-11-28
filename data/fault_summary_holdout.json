@@ -1,0 +1,578 @@
+{
+ "by_fault_per_schedule": {
+  "error": {
+   "A": {
+    "crashed": 24,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "B": {
+    "crashed": 21,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 21,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "C": {
+    "crashed": 18,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 18,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "D": {
+    "crashed": 23,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 23,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "E": {
+    "crashed": 24,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "F": {
+    "crashed": 24,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "G": {
+    "crashed": 23,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 23,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "H": {
+    "crashed": 25,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 25,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "I": {
+    "crashed": 19,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 19,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "J": {
+    "crashed": 24,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 0,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   }
+  },
+  "latency": {
+   "A": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 24,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "B": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 21,
+    "live": 21,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "C": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 18,
+    "live": 18,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "D": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 23,
+    "live": 23,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "E": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 24,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "F": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 24,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "G": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 23,
+    "live": 23,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "H": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 25,
+    "live": 25,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "I": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 19,
+    "live": 19,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   },
+   "J": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 24,
+    "misroute": 0,
+    "misroute_caught": 0,
+    "n": 33,
+    "silent": 0,
+    "silent_rate": 0.0
+   }
+  },
+  "wrong": {
+   "A": {
+    "crashed": 2,
+    "esc_lost": 1,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 1,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 22,
+    "misroute": 18,
+    "misroute_caught": 1,
+    "n": 33,
+    "silent": 18,
+    "silent_rate": 81.81818181818181
+   },
+   "B": {
+    "crashed": 2,
+    "esc_lost": 1,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 1,
+    "false_alarms": 0,
+    "faulted": 21,
+    "live": 19,
+    "misroute": 14,
+    "misroute_caught": 2,
+    "n": 33,
+    "silent": 13,
+    "silent_rate": 68.42105263157895
+   },
+   "C": {
+    "crashed": 4,
+    "esc_lost": 1,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 1,
+    "false_alarms": 0,
+    "faulted": 18,
+    "live": 14,
+    "misroute": 9,
+    "misroute_caught": 2,
+    "n": 33,
+    "silent": 8,
+    "silent_rate": 57.142857142857146
+   },
+   "D": {
+    "crashed": 3,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 23,
+    "live": 20,
+    "misroute": 15,
+    "misroute_caught": 1,
+    "n": 33,
+    "silent": 14,
+    "silent_rate": 70.0
+   },
+   "E": {
+    "crashed": 1,
+    "esc_lost": 2,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 2,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 23,
+    "misroute": 18,
+    "misroute_caught": 3,
+    "n": 33,
+    "silent": 17,
+    "silent_rate": 73.91304347826087
+   },
+   "F": {
+    "crashed": 3,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 21,
+    "misroute": 16,
+    "misroute_caught": 2,
+    "n": 33,
+    "silent": 14,
+    "silent_rate": 66.66666666666667
+   },
+   "G": {
+    "crashed": 3,
+    "esc_lost": 3,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 3,
+    "false_alarms": 0,
+    "faulted": 23,
+    "live": 20,
+    "misroute": 13,
+    "misroute_caught": 2,
+    "n": 33,
+    "silent": 14,
+    "silent_rate": 70.0
+   },
+   "H": {
+    "crashed": 6,
+    "esc_lost": 1,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 1,
+    "false_alarms": 0,
+    "faulted": 25,
+    "live": 19,
+    "misroute": 15,
+    "misroute_caught": 2,
+    "n": 33,
+    "silent": 14,
+    "silent_rate": 73.6842105263158
+   },
+   "I": {
+    "crashed": 0,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 19,
+    "live": 19,
+    "misroute": 15,
+    "misroute_caught": 1,
+    "n": 33,
+    "silent": 14,
+    "silent_rate": 73.6842105263158
+   },
+   "J": {
+    "crashed": 3,
+    "esc_lost": 0,
+    "esc_lost_caught": 0,
+    "esc_lost_silent": 0,
+    "false_alarms": 0,
+    "faulted": 24,
+    "live": 21,
+    "misroute": 14,
+    "misroute_caught": 3,
+    "n": 33,
+    "silent": 11,
+    "silent_rate": 52.38095238095238
+   }
+  }
+ },
+ "by_fault_pooled": {
+  "error": {
+   "crashed": 225,
+   "live": 0,
+   "rate": NaN,
+   "silent": 0
+  },
+  "latency": {
+   "crashed": 0,
+   "live": 225,
+   "rate": 0.0,
+   "silent": 0
+  },
+  "wrong": {
+   "crashed": 27,
+   "live": 198,
+   "rate": 69.1919191919192,
+   "silent": 137
+  }
+ },
+ "engine": "rules",
+ "esc_lost": {
+  "per_schedule": {
+   "A": {
+    "false_alarms": 0,
+    "no_check": 1,
+    "tripwire": 1
+   },
+   "B": {
+    "false_alarms": 0,
+    "no_check": 1,
+    "tripwire": 1
+   },
+   "C": {
+    "false_alarms": 0,
+    "no_check": 0,
+    "tripwire": 0
+   },
+   "D": {
+    "false_alarms": 0,
+    "no_check": 0,
+    "tripwire": 0
+   },
+   "E": {
+    "false_alarms": 0,
+    "no_check": 0,
+    "tripwire": 0
+   },
+   "F": {
+    "false_alarms": 0,
+    "no_check": 0,
+    "tripwire": 0
+   },
+   "G": {
+    "false_alarms": 0,
+    "no_check": 0,
+    "tripwire": 0
+   },
+   "H": {
+    "false_alarms": 0,
+    "no_check": 0,
+    "tripwire": 0
+   },
+   "I": {
+    "false_alarms": 0,
+    "no_check": 0,
+    "tripwire": 0
+   },
+   "J": {
+    "false_alarms": 0,
+    "no_check": 1,
+    "tripwire": 0
+   }
+  },
+  "total_false_alarms": 0,
+  "total_no_check": 3,
+  "total_tripwire": 2,
+  "unseen_no_check": 2,
+  "unseen_tripwire": 1
+ },
+ "fault_rate": 0.3,
+ "overall_silent_rate_per_schedule": {
+  "A": {
+   "no_check": 52.94117647058823,
+   "tripwire": 47.05882352941177
+  },
+  "B": {
+   "no_check": 36.36363636363637,
+   "tripwire": 27.272727272727273
+  },
+  "C": {
+   "no_check": 25.0,
+   "tripwire": 25.0
+  },
+  "D": {
+   "no_check": 23.076923076923077,
+   "tripwire": 23.076923076923077
+  },
+  "E": {
+   "no_check": 66.66666666666667,
+   "tripwire": 53.333333333333336
+  },
+  "F": {
+   "no_check": 60.0,
+   "tripwire": 54.54545454545455
+  },
+  "G": {
+   "no_check": 33.333333333333336,
+   "tripwire": 33.333333333333336
+  },
+  "H": {
+   "no_check": 28.571428571428573,
+   "tripwire": 14.285714285714286
+  },
+  "I": {
+   "no_check": 27.272727272727273,
+   "tripwire": 25.0
+  },
+  "J": {
+   "no_check": 57.142857142857146,
+   "tripwire": 42.857142857142854
+  }
+ },
+ "reviews_per_schedule": 33,
+ "schedules": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J"
+ ],
+ "set": "holdout",
+ "unseen_schedules": [
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J"
+ ]
+}

@@ -44,15 +44,33 @@ DATA = os.path.join(os.path.dirname(HERE), "data")
 
 
 def load():
+    """Every engine, keyed by name, with one rate per (dataset, schedule) cell.
+
+    Pairing on the cell rather than the schedule, added 28 Nov 2026 once the
+    holdout was run. A cell is a dataset and a seed together, and it faults the
+    same reviews the same way for every engine, so it is the unit. Two datasets
+    of ten schedules give nineteen degrees of freedom instead of nine, and more
+    to the point they stop the whole comparison resting on one set of 60
+    reviews.
+    """
     out = {}
     for f in sorted(glob.glob(os.path.join(DATA, "fault_summary*.json"))):
         d = json.load(io.open(f, encoding="utf-8"))
+        eng = d.get("engine", "rules")
+        dset = d.get("set", "eval")
         per = d["by_fault_per_schedule"]["wrong"]
-        out[d.get("engine", "rules")] = {
-            "schedules": d["schedules"],
-            "rate": {s: per[s]["silent_rate"] for s in d["schedules"]},
-            "pooled": d["by_fault_pooled"]["wrong"],
-        }
+        e = out.setdefault(eng, {"cells": [], "rate": {}, "silent": 0, "live": 0})
+        for s in d["schedules"]:
+            key = "%s/%s" % (dset, s)
+            e["cells"].append(key)
+            e["rate"][key] = per[s]["silent_rate"]
+        w = d["by_fault_pooled"]["wrong"]
+        e["silent"] += w["silent"]
+        e["live"] += w["live"]
+    for e in out.values():
+        e["pooled"] = {"rate": 100.0 * e["silent"] / e["live"] if e["live"] else 0.0,
+                       "silent": e["silent"], "live": e["live"]}
+        e["schedules"] = e["cells"]
     return out
 
 
@@ -74,19 +92,20 @@ def main():
         sys.exit("need the rules summary and at least one model. "
                  "Run agent/fault_summary.py and agent/fault_summary.py --model=...")
     models = [k for k in eng if k != "rules"]
-    shared = [s for s in eng["rules"]["schedules"]
+    shared = [s for s in eng["rules"]["cells"]
               if all(s in eng[m]["rate"] for m in models)]
+    sets = sorted({c.split("/")[0] for c in shared})
 
     print("=" * 72)
-    print("ENGINE CREDULITY, PAIRED BY SCHEDULE")
+    print("ENGINE CREDULITY, PAIRED BY DATASET AND SCHEDULE")
     print("=" * 72)
-    print("%d schedules shared by every engine: %s\n" % (len(shared), ", ".join(shared)))
-
-    print("  %-10s" % "schedule" + "".join("%14s" % e for e in ["rules"] + models))
+    print("%d cells shared by every engine, across %d dataset(s): %s\n"
+          % (len(shared), len(sets), ", ".join(sets)))
+    print("  %-14s" % "cell" + "".join("%14s" % e[:13] for e in ["rules"] + models))
     for s in shared:
-        print("  %-10s" % s + "".join("%13.1f%%" % eng[e]["rate"][s]
+        print("  %-14s" % s + "".join("%13.1f%%" % eng[e]["rate"][s]
                                       for e in ["rules"] + models))
-    print("  %-10s" % "pooled" + "".join("%13.1f%%" % eng[e]["pooled"]["rate"]
+    print("  %-14s" % "pooled" + "".join("%13.1f%%" % eng[e]["pooled"]["rate"]
                                          for e in ["rules"] + models))
 
     # the planned contrast: rules against the mean of the models
@@ -98,7 +117,7 @@ def main():
     print("    mean difference   %+.1f points" % mean)
     print("    sd across schedules %.1f, standard error %.1f" % (sd, sd / math.sqrt(n)))
     print("    t(%d) = %.2f" % (n - 1, t))
-    print("    the dictionary is the more credulous engine in %d of %d schedules"
+    print("    the dictionary is the more credulous engine in %d of %d cells"
           % (wins, n))
 
     if len(models) == 2:
@@ -108,7 +127,7 @@ def main():
                  eng[models[0]]["pooled"]["rate"] - eng[models[1]]["pooled"]["rate"]))
         print("    mean per-schedule difference %+.1f points" % d)
 
-    out = {"schedules": shared,
+    out = {"cells": shared, "datasets": sets,
            "per_schedule": {e: eng[e]["rate"] for e in eng},
            "pooled": {e: eng[e]["pooled"]["rate"] for e in eng},
            "rules_minus_models": {"mean": round(mean, 4), "sd": round(sd, 4),
