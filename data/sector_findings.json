@@ -1,0 +1,215 @@
+{
+ "classifier": "agent/triage_agent.py tool_classify, keyword-based, built on Washmen's vocabulary and applied unchanged to the others",
+ "complaint_mix_pct_of_negatives": {
+  "Champion Cleaners": {
+   "clean_quality": 0.0,
+   "damaged_item": 10.0,
+   "late_or_noshow": 5.0,
+   "lost_item": 0.0,
+   "neg_n": 20,
+   "price_level": 0.0,
+   "price_vs_quote": 0.0,
+   "support_unresponsive": 10.0
+  },
+  "Laundryheap": {
+   "clean_quality": 8.8542,
+   "damaged_item": 15.8854,
+   "late_or_noshow": 8.3333,
+   "lost_item": 4.4271,
+   "neg_n": 384,
+   "price_level": 2.0833,
+   "price_vs_quote": 5.2083,
+   "support_unresponsive": 10.1562
+  },
+  "WashOn": {
+   "clean_quality": 5.0,
+   "damaged_item": 35.0,
+   "late_or_noshow": 0.0,
+   "lost_item": 5.0,
+   "neg_n": 20,
+   "price_level": 0.0,
+   "price_vs_quote": 0.0,
+   "support_unresponsive": 5.0
+  },
+  "Washmen": {
+   "clean_quality": 8.1633,
+   "damaged_item": 21.4286,
+   "late_or_noshow": 6.1224,
+   "lost_item": 7.1429,
+   "neg_n": 196,
+   "price_level": 9.1837,
+   "price_vs_quote": 6.6327,
+   "support_unresponsive": 8.1633
+  },
+  "justclean": {
+   "clean_quality": 1.964,
+   "damaged_item": 1.3093,
+   "late_or_noshow": 8.1833,
+   "lost_item": 1.1457,
+   "neg_n": 611,
+   "price_level": 1.1457,
+   "price_vs_quote": 0.8183,
+   "support_unresponsive": 16.8576
+  }
+ },
+ "gap_all_stores": {
+  "5asec": {
+   "gap": 1.8517,
+   "n": 23,
+   "ones": 0.6087,
+   "store": 4.33,
+   "written": 2.4783
+  },
+  "Champion Cleaners": {
+   "gap": 1.9425,
+   "n": 32,
+   "ones": 0.5938,
+   "store": 4.38,
+   "written": 2.4375
+  },
+  "Laundry Box": {
+   "gap": 0.4786,
+   "n": 86,
+   "ones": 0.1628,
+   "store": 4.56,
+   "written": 4.0814
+  },
+  "Laundryheap": {
+   "gap": 0.501,
+   "n": 1363,
+   "ones": 0.2656,
+   "store": 4.3,
+   "written": 3.799
+  },
+  "WashOn": {
+   "gap": 2.37,
+   "n": 30,
+   "ones": 0.6333,
+   "store": 4.67,
+   "written": 2.3
+  },
+  "Washmen": {
+   "gap": 1.8938,
+   "n": 361,
+   "ones": 0.5069,
+   "store": 4.65,
+   "written": 2.7562
+  },
+  "justclean": {
+   "gap": 1.9648,
+   "n": 959,
+   "ones": 0.6038,
+   "store": 4.36,
+   "written": 2.3952
+  }
+ },
+ "gap_uae_only": {
+  "Champion Cleaners": {
+   "gap": 1.86,
+   "n": 25,
+   "ones": 0.56,
+   "store": 4.38,
+   "written": 2.52
+  },
+  "Laundry Box": {
+   "gap": 0.7728,
+   "n": 47,
+   "ones": 0.234,
+   "store": 4.56,
+   "written": 3.7872
+  },
+  "Laundryheap": {
+   "gap": 0.9541,
+   "n": 292,
+   "ones": 0.3733,
+   "store": 4.3,
+   "written": 3.3459
+  },
+  "WashOn": {
+   "gap": 2.4427,
+   "n": 22,
+   "ones": 0.6364,
+   "store": 4.67,
+   "written": 2.2273
+  },
+  "Washmen": {
+   "gap": 2.0374,
+   "n": 222,
+   "ones": 0.5405,
+   "store": 4.65,
+   "written": 2.6126
+  },
+  "justclean": {
+   "gap": 1.9814,
+   "n": 412,
+   "ones": 0.6068,
+   "store": 4.36,
+   "written": 2.3786
+  }
+ },
+ "generated_from": "data/sector_reviews.csv",
+ "min_n_for_a_row": 20,
+ "n_operators": 8,
+ "n_reviews": 2862,
+ "n_uae_only": 1045,
+ "sector_category_counts": {
+  "app_or_tech": 4,
+  "clean_quality": 64,
+  "compensation_dispute": 58,
+  "damaged_item": 128,
+  "delivery_handling": 1,
+  "item_mixup": 8,
+  "late_or_noshow": 96,
+  "lost_item": 42,
+  "marketing_spam": 3,
+  "price_level": 35,
+  "price_vs_quote": 38,
+  "rating_text_mismatch": 3,
+  "service_general": 607,
+  "support_unresponsive": 166,
+  "wrong_address": 14
+ },
+ "sector_negatives_n": 1267,
+ "trend": {
+  "Laundry Box": {
+   "change": 1.7433,
+   "post_mean": 4.4706,
+   "post_n": 17,
+   "pre_mean": 2.7273,
+   "pre_n": 22
+  },
+  "Laundryheap": {
+   "change": 0.1686,
+   "post_mean": 3.8444,
+   "post_n": 996,
+   "pre_mean": 3.6757,
+   "pre_n": 367
+  },
+  "Washmen": {
+   "change": -1.1094,
+   "post_mean": 1.6863,
+   "post_n": 51,
+   "pre_mean": 2.7957,
+   "pre_n": 230
+  },
+  "justclean": {
+   "change": -1.1454,
+   "post_mean": 1.5552,
+   "post_n": 290,
+   "pre_mean": 2.7006,
+   "pre_n": 648
+  }
+ },
+ "uncoded_negatives_n": 698,
+ "uncoded_negatives_pct": 55.0908,
+ "windows": {
+  "post": [
+   "2024",
+   "2026"
+  ],
+  "pre": [
+   "2019",
+   "2023"
+  ]
+ }
+}

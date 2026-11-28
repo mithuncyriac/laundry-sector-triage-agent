@@ -1,0 +1,167 @@
+{
+  "n": 748,
+  "window": [
+    "2015-10-20",
+    "2026-08-25"
+  ],
+  "validation": {
+    "one_star_n": 307,
+    "five_star_n": 347,
+    "one_star_coded_pct": 80.1,
+    "five_star_coded_pct": 35.2,
+    "ratio": 2.28,
+    "pass": true
+  },
+  "yearly": {
+    "2015": {
+      "n": 21,
+      "one_pct": 9.5,
+      "five_pct": 81.0,
+      "mean": 4.43
+    },
+    "2016": {
+      "n": 18,
+      "one_pct": 38.9,
+      "five_pct": 55.6,
+      "mean": 3.28
+    },
+    "2017": {
+      "n": 49,
+      "one_pct": 42.9,
+      "five_pct": 38.8,
+      "mean": 2.94
+    },
+    "2018": {
+      "n": 121,
+      "one_pct": 27.3,
+      "five_pct": 52.1,
+      "mean": 3.52
+    },
+    "2019": {
+      "n": 209,
+      "one_pct": 45.0,
+      "five_pct": 44.0,
+      "mean": 2.99
+    },
+    "2020": {
+      "n": 62,
+      "one_pct": 43.5,
+      "five_pct": 46.8,
+      "mean": 3.0
+    },
+    "2021": {
+      "n": 104,
+      "one_pct": 26.9,
+      "five_pct": 63.5,
+      "mean": 3.75
+    },
+    "2022": {
+      "n": 43,
+      "one_pct": 39.5,
+      "five_pct": 44.2,
+      "mean": 3.05
+    },
+    "2023": {
+      "n": 36,
+      "one_pct": 38.9,
+      "five_pct": 47.2,
+      "mean": 3.14
+    },
+    "2024": {
+      "n": 34,
+      "one_pct": 82.4,
+      "five_pct": 8.8,
+      "mean": 1.53
+    },
+    "2025": {
+      "n": 33,
+      "one_pct": 72.7,
+      "five_pct": 24.2,
+      "mean": 2.0
+    },
+    "2026": {
+      "n": 18,
+      "one_pct": 66.7,
+      "five_pct": 22.2,
+      "mean": 2.0
+    }
+  },
+  "negative_n": 343,
+  "category_counts": {
+    "support_unresponsive": 101,
+    "missing_or_lost": 52,
+    "billing_or_price": 95,
+    "late_or_noshow": 65,
+    "app_or_tech": 33,
+    "damaged": 72,
+    "clean_quality": 25
+  },
+  "uncoded_negative": 72,
+  "shift": {
+    "late_or_noshow": {
+      "early_pct": 17.1,
+      "recent_pct": 17.6,
+      "change_pp": 0.5
+    },
+    "missing_or_lost": {
+      "early_pct": 16.6,
+      "recent_pct": 7.4,
+      "change_pp": -9.2
+    },
+    "damaged": {
+      "early_pct": 22.1,
+      "recent_pct": 16.2,
+      "change_pp": -5.9
+    },
+    "billing_or_price": {
+      "early_pct": 24.6,
+      "recent_pct": 33.8,
+      "change_pp": 9.2
+    },
+    "app_or_tech": {
+      "early_pct": 10.1,
+      "recent_pct": 1.5,
+      "change_pp": -8.6
+    },
+    "support_unresponsive": {
+      "early_pct": 32.2,
+      "recent_pct": 26.5,
+      "change_pp": -5.7
+    },
+    "clean_quality": {
+      "early_pct": 9.0,
+      "recent_pct": 7.4,
+      "change_pp": -1.6
+    }
+  },
+  "shift_windows": {
+    "early": [
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "recent": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "early_n": 199,
+    "recent_n": 68
+  },
+  "reply": {
+    "play_n": 350,
+    "replied": 12,
+    "reply_pct": 3.4,
+    "play_neg_n": 132,
+    "replied_neg": 4,
+    "reply_neg_pct": 3.0
+  },
+  "finery": {
+    "n": 2,
+    "mean": 3.0,
+    "other_mean": 3.1
+  },
+  "last_month_seen": "2026-08"
+}

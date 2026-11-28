@@ -1,0 +1,157 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="As-is order journey" id="asis">
+    <mxGraphModel dx="1600" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Washmen &amp; The Finery: as-is customer order journey, with failure points from public reviews" style="text;html=1;fontSize=17;fontStyle=1;align=left;fontColor=#1F3B57;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="0" width="1600" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="prov" value="Failure markers show each category's share of the 68 negative (1-2 star) reviews in 2024-2026, and the change in percentage points against 2019-2023. SOLID RED = rising. Outlined = falling.
+Source: 748 App Store + Play reviews collected 2015-10-20 to 2026-08-25 by collect_appstore.py and collect_play.py; coded and validated by analyse.py (keyword dictionary separates 1-star from 5-star at 2.28x, PASS).
+Self-selected reviewers, not customers. No order id, city, facility or service line exists in any public review, so no marker can be tied to a site or a route." style="text;html=1;fontSize=11;align=left;verticalAlign=top;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1000" width="1180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="pool" value="" style="swimlane;html=1;startSize=0;horizontal=0;fillColor=none;strokeColor=#9AA7B4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="2040" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane0" value="Customer" style="swimlane;html=1;startSize=40;horizontal=0;fontSize=13;fontStyle=1;fillColor=#F5F7FA;strokeColor=#9AA7B4;swimlaneFillColor=#FFFFFF;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="0" width="2040" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane1" value="Fleet (100 vans)" style="swimlane;html=1;startSize=40;horizontal=0;fontSize=13;fontStyle=1;fillColor=#F5F7FA;strokeColor=#9AA7B4;swimlaneFillColor=#FFFFFF;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="150" width="2040" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2" value="Plant (4 sites)" style="swimlane;html=1;startSize=40;horizontal=0;fontSize=13;fontStyle=1;fillColor=#F5F7FA;strokeColor=#9AA7B4;swimlaneFillColor=#FFFFFF;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="300" width="2040" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane3" value="Support" style="swimlane;html=1;startSize=40;horizontal=0;fontSize=13;fontStyle=1;fillColor=#F5F7FA;strokeColor=#9AA7B4;swimlaneFillColor=#FFFFFF;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="450" width="2040" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="Open app,
+book pickup" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane0">
+          <mxGeometry x="60" y="45" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="Driver dispatched
+25-min promise" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane1">
+          <mxGeometry x="250" y="45" width="170" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="Pickup
+at the door" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane1">
+          <mxGeometry x="460" y="45" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="Transport
+to facility" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane1">
+          <mxGeometry x="650" y="45" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="Receive,
+sort and tag" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane2">
+          <mxGeometry x="840" y="45" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s6" value="Clean
+(volume or Finery)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane2">
+          <mxGeometry x="1030" y="45" width="170" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s7" value="Check
+and pack" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane2">
+          <mxGeometry x="1240" y="45" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s8" value="Route
+for delivery" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane1">
+          <mxGeometry x="1430" y="45" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s9" value="Deliver
+and invoice" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane1">
+          <mxGeometry x="1620" y="45" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s10" value="Inspect
+the order" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F3B57;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="lane0">
+          <mxGeometry x="1810" y="45" width="150" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s6" target="s7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s7" target="s8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s8" target="s9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1F3B57;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="s9" target="s10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0" value="App or booking fails
+1.5% of recent negatives  (-8.6 pp)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FDEDEC;fontColor=#7B241C;strokeColor=#C0392B;dashed=1;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="90" y="680" width="200" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="ml0" style="endArrow=none;dashed=1;html=1;strokeColor=#C0392B;strokeWidth=1.2;" edge="1" parent="1" source="s1" target="m0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="Late or no-show at pickup
+17.6% of recent negatives  (+0.5 pp)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#C0392B;fontColor=#FFFFFF;strokeColor=#8E2B20;strokeWidth=1.5;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="490" y="680" width="200" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="ml1" style="endArrow=none;dashed=1;html=1;strokeColor=#C0392B;strokeWidth=1.2;" edge="1" parent="1" source="s3" target="m1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="Item missing or lost
+7.4% of recent negatives  (-9.2 pp)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FDEDEC;fontColor=#7B241C;strokeColor=#C0392B;dashed=1;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="870" y="680" width="200" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="ml2" style="endArrow=none;dashed=1;html=1;strokeColor=#C0392B;strokeWidth=1.2;" edge="1" parent="1" source="s5" target="m2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="Garment damaged
+16.2% of recent negatives  (-5.9 pp)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FDEDEC;fontColor=#7B241C;strokeColor=#C0392B;dashed=1;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="680" width="200" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="ml3" style="endArrow=none;dashed=1;html=1;strokeColor=#C0392B;strokeWidth=1.2;" edge="1" parent="1" source="s6" target="m3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4" value="Not actually clean
+7.4% of recent negatives  (-1.6 pp)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FDEDEC;fontColor=#7B241C;strokeColor=#C0392B;dashed=1;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="680" width="200" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="ml4" style="endArrow=none;dashed=1;html=1;strokeColor=#C0392B;strokeWidth=1.2;" edge="1" parent="1" source="s7" target="m4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5" value="Billing or price dispute
+33.8% of recent negatives  (+9.2 pp)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#C0392B;fontColor=#FFFFFF;strokeColor=#8E2B20;strokeWidth=1.5;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="680" width="200" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="ml5" style="endArrow=none;dashed=1;html=1;strokeColor=#C0392B;strokeWidth=1.2;" edge="1" parent="1" source="s9" target="m5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m6" value="Complaint goes unanswered
+26.5% of recent negatives  (-5.7 pp)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FDEDEC;fontColor=#7B241C;strokeColor=#C0392B;dashed=1;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="680" width="200" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="ml6" style="endArrow=none;dashed=1;html=1;strokeColor=#C0392B;strokeWidth=1.2;" edge="1" parent="1" source="s10" target="m6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="k1" value="Support loop is open, not closed
+4 of 132 negative Play reviews got any reply (3.0%). The complaint stream is a failure log nobody reads back." style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FEF9E7;strokeColor=#B7950B;strokeWidth=1.5;align=left;spacingLeft=8;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="770" width="560" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="k2" value="Two brands, one listing
+Washmen and The Finery share one app listing. Only 2 of 748 pooled reviews name The Finery, so a premium brand inherits a volume brand's written-complaint stream." style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#EBF5FB;strokeColor=#1F3B57;strokeWidth=1.5;align=left;spacingLeft=8;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="660" y="770" width="560" height="76" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

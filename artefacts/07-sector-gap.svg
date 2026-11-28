@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" font-family="Calibri,Segoe UI,sans-serif">
+<rect width="1000" height="460" fill="#fcfcfb"/>
+<text x="40" y="36" font-size="21" font-weight="bold" fill="#1F3B57">Every operator's written reviews are worse than its advertised rating</text>
+<text x="40" y="58" font-size="13" fill="#52514e">UAE App Store only, 1045 of 2862 reviews, operators with fewer than 20 omitted</text>
+<text x="210.0" y="92.0" font-size="11" fill="#52514e" text-anchor="start">written mean</text>
+<circle cx="196" cy="88" r="5" fill="#e34948"/>
+<text x="330.0" y="92.0" font-size="11" fill="#52514e" text-anchor="start">advertised store rating</text>
+<circle cx="316" cy="88" r="5" fill="#2a78d6"/>
+<text x="800.0" y="92.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="bold">gap</text>
+<line x1="210.0" y1="108" x2="210.0" y2="382" stroke="#e3e2dd" stroke-width="1"/>
+<text x="210.0" y="398.0" font-size="11" fill="#8a8984" text-anchor="middle">1</text>
+<line x1="350.0" y1="108" x2="350.0" y2="382" stroke="#e3e2dd" stroke-width="1"/>
+<text x="350.0" y="398.0" font-size="11" fill="#8a8984" text-anchor="middle">2</text>
+<line x1="490.0" y1="108" x2="490.0" y2="382" stroke="#e3e2dd" stroke-width="1"/>
+<text x="490.0" y="398.0" font-size="11" fill="#8a8984" text-anchor="middle">3</text>
+<line x1="630.0" y1="108" x2="630.0" y2="382" stroke="#e3e2dd" stroke-width="1"/>
+<text x="630.0" y="398.0" font-size="11" fill="#8a8984" text-anchor="middle">4</text>
+<line x1="770.0" y1="108" x2="770.0" y2="382" stroke="#e3e2dd" stroke-width="1"/>
+<text x="770.0" y="398.0" font-size="11" fill="#8a8984" text-anchor="middle">5</text>
+<text x="490.0" y="414.0" font-size="11" fill="#8a8984" text-anchor="middle">stars</text>
+<text x="186.0" y="137.0" font-size="13" fill="#0b0b0b" text-anchor="end">WashOn</text>
+<text x="186.0" y="151.0" font-size="10" fill="#8a8984" text-anchor="end">n=22</text>
+<line x1="381.8" y1="132.0" x2="723.8" y2="132.0" stroke="#e3e2dd" stroke-width="3"/>
+<circle cx="381.8" cy="132.0" r="6" fill="#e34948"/>
+<circle cx="723.8" cy="132.0" r="6" fill="#2a78d6"/>
+<text x="369.8" y="137.0" font-size="11" fill="#0b0b0b" text-anchor="end">2.23</text>
+<text x="735.8" y="137.0" font-size="11" fill="#0b0b0b" text-anchor="start">4.67</text>
+<text x="800.0" y="137.0" font-size="14" fill="#e34948" text-anchor="middle" font-weight="bold">2.44</text>
+<text x="186.0" y="181.0" font-size="13" fill="#0b0b0b" text-anchor="end">Washmen</text>
+<text x="186.0" y="195.0" font-size="10" fill="#8a8984" text-anchor="end">n=222</text>
+<line x1="435.8" y1="176.0" x2="721.0" y2="176.0" stroke="#e3e2dd" stroke-width="3"/>
+<circle cx="435.8" cy="176.0" r="6" fill="#e34948"/>
+<circle cx="721.0" cy="176.0" r="6" fill="#2a78d6"/>
+<text x="423.8" y="181.0" font-size="11" fill="#0b0b0b" text-anchor="end">2.61</text>
+<text x="733.0" y="181.0" font-size="11" fill="#0b0b0b" text-anchor="start">4.65</text>
+<text x="800.0" y="181.0" font-size="14" fill="#e34948" text-anchor="middle" font-weight="bold">2.04</text>
+<text x="186.0" y="225.0" font-size="13" fill="#0b0b0b" text-anchor="end">justclean</text>
+<text x="186.0" y="239.0" font-size="10" fill="#8a8984" text-anchor="end">n=412</text>
+<line x1="403.0" y1="220.0" x2="680.4" y2="220.0" stroke="#e3e2dd" stroke-width="3"/>
+<circle cx="403.0" cy="220.0" r="6" fill="#e34948"/>
+<circle cx="680.4" cy="220.0" r="6" fill="#2a78d6"/>
+<text x="391.0" y="225.0" font-size="11" fill="#0b0b0b" text-anchor="end">2.38</text>
+<text x="692.4" y="225.0" font-size="11" fill="#0b0b0b" text-anchor="start">4.36</text>
+<text x="800.0" y="225.0" font-size="14" fill="#e34948" text-anchor="middle" font-weight="bold">1.98</text>
+<text x="186.0" y="269.0" font-size="13" fill="#0b0b0b" text-anchor="end">Champion Cleaners</text>
+<text x="186.0" y="283.0" font-size="10" fill="#8a8984" text-anchor="end">n=25</text>
+<line x1="422.8" y1="264.0" x2="683.2" y2="264.0" stroke="#e3e2dd" stroke-width="3"/>
+<circle cx="422.8" cy="264.0" r="6" fill="#e34948"/>
+<circle cx="683.2" cy="264.0" r="6" fill="#2a78d6"/>
+<text x="410.8" y="269.0" font-size="11" fill="#0b0b0b" text-anchor="end">2.52</text>
+<text x="695.2" y="269.0" font-size="11" fill="#0b0b0b" text-anchor="start">4.38</text>
+<text x="800.0" y="269.0" font-size="14" fill="#e34948" text-anchor="middle" font-weight="bold">1.86</text>
+<text x="186.0" y="313.0" font-size="13" fill="#0b0b0b" text-anchor="end">Laundryheap</text>
+<text x="186.0" y="327.0" font-size="10" fill="#8a8984" text-anchor="end">n=292</text>
+<line x1="538.4" y1="308.0" x2="672.0" y2="308.0" stroke="#e3e2dd" stroke-width="3"/>
+<circle cx="538.4" cy="308.0" r="6" fill="#e34948"/>
+<circle cx="672.0" cy="308.0" r="6" fill="#2a78d6"/>
+<text x="526.4" y="313.0" font-size="11" fill="#0b0b0b" text-anchor="end">3.35</text>
+<text x="684.0" y="313.0" font-size="11" fill="#0b0b0b" text-anchor="start">4.30</text>
+<text x="800.0" y="313.0" font-size="14" fill="#e34948" text-anchor="middle" font-weight="bold">0.95</text>
+<text x="186.0" y="357.0" font-size="13" fill="#0b0b0b" text-anchor="end">Laundry Box</text>
+<text x="186.0" y="371.0" font-size="10" fill="#8a8984" text-anchor="end">n=47</text>
+<line x1="600.2" y1="352.0" x2="708.4" y2="352.0" stroke="#e3e2dd" stroke-width="3"/>
+<circle cx="600.2" cy="352.0" r="6" fill="#e34948"/>
+<circle cx="708.4" cy="352.0" r="6" fill="#2a78d6"/>
+<text x="588.2" y="357.0" font-size="11" fill="#0b0b0b" text-anchor="end">3.79</text>
+<text x="720.4" y="357.0" font-size="11" fill="#0b0b0b" text-anchor="start">4.56</text>
+<text x="800.0" y="357.0" font-size="14" fill="#e34948" text-anchor="middle" font-weight="bold">0.77</text>
+<text x="40" y="416" font-size="11" fill="#8a8984">Not one exception, across six operators. Tapping a star is free; writing a paragraph costs five minutes,</text>
+<text x="40" y="431" font-size="11" fill="#8a8984">so the storefront number and the sentences are averages over two different populations of customer.</text>
+<text x="40" y="446" font-size="11" fill="#8a8984">Store ratings read on one day and they move. Source: analyse_sector.py --json, data/sector_findings.json.</text>
+</svg>

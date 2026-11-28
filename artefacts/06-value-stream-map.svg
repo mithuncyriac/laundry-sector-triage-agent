@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="540" viewBox="0 0 1240 540" font-family="Calibri,Segoe UI,sans-serif">
+<rect width="1240" height="540" fill="#fcfcfb"/>
+<text x="40" y="36" font-size="21" font-weight="bold" fill="#1F3B57">Value stream map - as far as the outside goes</text>
+<text x="40" y="58" font-size="13" fill="#52514e">Washmen order to delivery. Dashed red = not measurable without access.</text>
+<defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1F3B57"/></marker></defs>
+<rect x="40" y="110" width="112" height="74" rx="5" fill="#ffffff" stroke="#1F3B57" stroke-width="1.6"/>
+<text x="96.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Book</text>
+<text x="96.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">pickup</text>
+<text x="96.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">customer</text>
+<rect x="40" y="250" width="112" height="28" fill="#2a78d6" opacity="0.14"/>
+<text x="96.0" y="268.0" font-size="11" fill="#0b0b0b" text-anchor="middle">~2 min</text>
+<path d="M 152 147 L 169 147" stroke="#1F3B57" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="172" y="110" width="112" height="74" rx="5" fill="#ffffff" stroke="#1F3B57" stroke-width="1.6"/>
+<text x="228.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Wait for</text>
+<text x="228.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">driver</text>
+<text x="228.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">their own listing</text>
+<rect x="172" y="250" width="112" height="28" fill="#2a78d6" opacity="0.14"/>
+<text x="228.0" y="268.0" font-size="11" fill="#0b0b0b" text-anchor="middle">25 min promise</text>
+<path d="M 284 147 L 301 147" stroke="#1F3B57" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="304" y="110" width="112" height="74" rx="5" fill="#FBEFEF" stroke="#e34948" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="360.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Collect</text>
+<text x="360.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">at door</text>
+<text x="360.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">not observable</text>
+<rect x="304" y="250" width="112" height="28" fill="#e34948" opacity="0.14"/>
+<text x="360.0" y="268.0" font-size="11" fill="#e34948" text-anchor="middle" font-weight="bold">unknown</text>
+<path d="M 416 147 L 433 147" stroke="#1F3B57" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="436" y="110" width="112" height="74" rx="5" fill="#FBEFEF" stroke="#e34948" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="492.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Transit</text>
+<text x="492.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">to plant</text>
+<text x="492.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">not observable</text>
+<rect x="436" y="250" width="112" height="28" fill="#e34948" opacity="0.14"/>
+<text x="492.0" y="268.0" font-size="11" fill="#e34948" text-anchor="middle" font-weight="bold">unknown</text>
+<path d="M 548 147 L 565 147" stroke="#1F3B57" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="568" y="110" width="112" height="74" rx="5" fill="#FBEFEF" stroke="#e34948" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="624.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Receive,</text>
+<text x="624.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">sort, tag</text>
+<text x="624.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">not observable</text>
+<rect x="568" y="250" width="112" height="28" fill="#e34948" opacity="0.14"/>
+<text x="624.0" y="268.0" font-size="11" fill="#e34948" text-anchor="middle" font-weight="bold">unknown</text>
+<path d="M 680 147 L 697 147" stroke="#1F3B57" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="700" y="110" width="112" height="74" rx="5" fill="#FBEFEF" stroke="#e34948" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="756.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Clean /</text>
+<text x="756.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">treat</text>
+<text x="756.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">not observable</text>
+<rect x="700" y="250" width="112" height="28" fill="#e34948" opacity="0.14"/>
+<text x="756.0" y="268.0" font-size="11" fill="#e34948" text-anchor="middle" font-weight="bold">unknown</text>
+<path d="M 812 147 L 829 147" stroke="#1F3B57" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="832" y="110" width="112" height="74" rx="5" fill="#FBEFEF" stroke="#e34948" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="888.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Check</text>
+<text x="888.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">and pack</text>
+<text x="888.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">not observable</text>
+<rect x="832" y="250" width="112" height="28" fill="#e34948" opacity="0.14"/>
+<text x="888.0" y="268.0" font-size="11" fill="#e34948" text-anchor="middle" font-weight="bold">unknown</text>
+<path d="M 944 147 L 961 147" stroke="#1F3B57" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="964" y="110" width="112" height="74" rx="5" fill="#FBEFEF" stroke="#e34948" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="1020.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Route and</text>
+<text x="1020.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">deliver</text>
+<text x="1020.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">not observable</text>
+<rect x="964" y="250" width="112" height="28" fill="#e34948" opacity="0.14"/>
+<text x="1020.0" y="268.0" font-size="11" fill="#e34948" text-anchor="middle" font-weight="bold">unknown</text>
+<path d="M 1076 147 L 1093 147" stroke="#1F3B57" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="1096" y="110" width="112" height="74" rx="5" fill="#ffffff" stroke="#1F3B57" stroke-width="1.6"/>
+<text x="1152.0" y="136.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Invoice</text>
+<text x="1152.0" y="151.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">settled</text>
+<text x="1152.0" y="174.0" font-size="9.5" fill="#8a8984" text-anchor="middle">reviews</text>
+<rect x="1096" y="250" width="112" height="28" fill="#2a78d6" opacity="0.14"/>
+<text x="1152.0" y="268.0" font-size="11" fill="#0b0b0b" text-anchor="middle">at delivery</text>
+<text x="40.0" y="240.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="bold">CYCLE TIME</text>
+<text x="40.0" y="104.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="bold">PROCESS STEP</text>
+<rect x="40" y="318" width="1160" height="96" rx="6" fill="#FEF9E7" stroke="#B7950B" stroke-width="1.5"/>
+<text x="54.0" y="342.0" font-size="14" fill="#7D6608" text-anchor="start" font-weight="bold">6 of 9 steps cannot be timed from outside, and that is the point.</text>
+<text x="54.0" y="362.0" font-size="11.5" fill="#7D6608" text-anchor="start">A value stream map needs cycle time and wait time per step. Public data gives neither for anything inside the plant.</text>
+<text x="54.0" y="379.0" font-size="11.5" fill="#7D6608" text-anchor="start">The end-to-end promise is visible in the app (1-2 days) and so is the lived experience (one reviewer: "at least it needs 5-7 days"),</text>
+<text x="54.0" y="396.0" font-size="11.5" fill="#7D6608" text-anchor="start">but the gap cannot be attributed to a step. Day one inside is a timing sheet on these six boxes, not another dashboard.</text>
+<text x="40" y="511" font-size="11" fill="#8a8984">Deliberately NOT filled in with estimates. Inventing cycle times would make the map look finished and be wrong,</text>
+<text x="40" y="526" font-size="11" fill="#8a8984">and the honest version doubles as the week-one measurement plan.</text>
+</svg>

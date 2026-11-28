@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" font-family="Calibri,Segoe UI,sans-serif">
+<rect width="1000" height="700" fill="#fcfcfb"/>
+<text x="40" y="36" font-size="21" font-weight="bold" fill="#1F3B57">The written reviews broke in 2024</text>
+<text x="40" y="58" font-size="13" fill="#52514e">Washmen &amp; The Finery, 748 written App Store and Google Play reviews, 2015-10-20 to 2026-08-25</text>
+<text x="70.0" y="90.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="bold">Mean star rating of written reviews</text>
+<line x1="70" y1="275.0" x2="960" y2="275.0" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="279.0" font-size="11" fill="#8a8984" text-anchor="end">1.00</text>
+<line x1="70" y1="231.2" x2="960" y2="231.2" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="235.2" font-size="11" fill="#8a8984" text-anchor="end">2.00</text>
+<line x1="70" y1="187.5" x2="960" y2="187.5" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="191.5" font-size="11" fill="#8a8984" text-anchor="end">3.00</text>
+<line x1="70" y1="143.8" x2="960" y2="143.8" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="147.8" font-size="11" fill="#8a8984" text-anchor="end">4.00</text>
+<line x1="70" y1="100.0" x2="960" y2="100.0" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="104.0" font-size="11" fill="#8a8984" text-anchor="end">5.00</text>
+<polyline points="107.1,124.9 181.2,175.2 255.4,190.1 329.6,164.8 403.8,187.9 477.9,187.5 552.1,154.7 626.2,185.3 700.4,181.4 774.6,251.8 848.8,231.2 922.9,231.2" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="107.1" cy="124.9" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="181.2" cy="175.2" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="255.4" cy="190.1" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="329.6" cy="164.8" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="403.8" cy="187.9" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="477.9" cy="187.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="552.1" cy="154.7" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="626.2" cy="185.3" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="700.4" cy="181.4" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="774.6" cy="251.8" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="848.8" cy="231.2" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="922.9" cy="231.2" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="107.1" y="112.9" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">4.43</text>
+<text x="700.4" y="169.4" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">3.14</text>
+<text x="774.6" y="239.8" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">1.53</text>
+<text x="922.9" y="219.2" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">2.00</text>
+<text x="70.0" y="335.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="bold">Share of written reviews that are 1-star</text>
+<line x1="70" y1="520.0" x2="960" y2="520.0" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="524.0" font-size="11" fill="#8a8984" text-anchor="end">0%</text>
+<line x1="70" y1="476.2" x2="960" y2="476.2" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="480.2" font-size="11" fill="#8a8984" text-anchor="end">25%</text>
+<line x1="70" y1="432.5" x2="960" y2="432.5" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="436.5" font-size="11" fill="#8a8984" text-anchor="end">50%</text>
+<line x1="70" y1="388.8" x2="960" y2="388.8" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="392.8" font-size="11" fill="#8a8984" text-anchor="end">75%</text>
+<line x1="70" y1="345.0" x2="960" y2="345.0" stroke="#e3e2dd" stroke-width="1"/>
+<text x="62.0" y="349.0" font-size="11" fill="#8a8984" text-anchor="end">100%</text>
+<polyline points="107.1,503.4 181.2,451.9 255.4,444.9 329.6,472.2 403.8,441.2 477.9,443.9 552.1,472.9 626.2,450.9 700.4,451.9 774.6,375.8 848.8,392.8 922.9,403.3" fill="none" stroke="#e34948" stroke-width="2"/>
+<circle cx="107.1" cy="503.4" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="181.2" cy="451.9" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="255.4" cy="444.9" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="329.6" cy="472.2" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="403.8" cy="441.2" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="477.9" cy="443.9" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="552.1" cy="472.9" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="626.2" cy="450.9" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="700.4" cy="451.9" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="774.6" cy="375.8" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="848.8" cy="392.8" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="922.9" cy="403.3" r="4.5" fill="#e34948" stroke="#fcfcfb" stroke-width="2"/>
+<text x="107.1" y="491.4" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">10%</text>
+<text x="700.4" y="439.9" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">39%</text>
+<text x="774.6" y="363.8" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">82%</text>
+<text x="922.9" y="391.3" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">67%</text>
+<text x="107.1" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2015</text>
+<text x="107.1" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=21</text>
+<text x="181.2" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2016</text>
+<text x="181.2" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=18</text>
+<text x="255.4" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2017</text>
+<text x="255.4" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=49</text>
+<text x="329.6" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2018</text>
+<text x="329.6" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=121</text>
+<text x="403.8" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2019</text>
+<text x="403.8" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=209</text>
+<text x="477.9" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2020</text>
+<text x="477.9" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=62</text>
+<text x="552.1" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2021</text>
+<text x="552.1" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=104</text>
+<text x="626.2" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2022</text>
+<text x="626.2" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=43</text>
+<text x="700.4" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2023</text>
+<text x="700.4" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=36</text>
+<text x="774.6" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2024</text>
+<text x="774.6" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=34</text>
+<text x="848.8" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2025</text>
+<text x="848.8" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=33</text>
+<text x="922.9" y="542.0" font-size="11" fill="#52514e" text-anchor="middle">2026</text>
+<text x="922.9" y="557.0" font-size="10" fill="#8a8984" text-anchor="middle">n=18</text>
+<line x1="737.5" y1="82" x2="737.5" y2="520" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="743.5" y="78.0" font-size="11" fill="#8a8984" text-anchor="start" font-weight="bold">2024</text>
+<text x="40" y="656" font-size="11" fill="#8a8984">Written reviews only. They are not the star-only ratings that set the public average, and they skew harsher.</text>
+<text x="40" y="671" font-size="11" fill="#8a8984">Yearly counts are small from 2022 on (n shown under each year), so read the level and the step, not the wiggle.</text>
+<text x="40" y="686" font-size="11" fill="#8a8984">Source: collect_appstore.py + collect_play.py -&gt; analyse.py. Regenerate with one command.</text>
+</svg>
